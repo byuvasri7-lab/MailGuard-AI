@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Allow cleartext HTTP ONLY in debug builds for local Wi-Fi / emulator testing -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>

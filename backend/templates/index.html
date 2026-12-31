@@ -1,0 +1,2262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailGuard AI — Email Threat Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0B1F3A;
+      --on-primary: #FFFFFF;
+      --primary-container: #D6E3FF;
+      --on-primary-container: #071C36;
+      --surface: #FFFFFF;
+      --on-surface: #191C21;
+      --surface-variant: #F5F7FA;
+      --on-surface-variant: #44474D;
+      --outline: #75777E;
+      --outline-variant: #E1E2EA;
+      --low: #1B7F3B;
+      --low-bg: #E7F5EC;
+      --low-text: #0D4A21;
+      --susp: #B45309;
+      --susp-bg: #FEF3C7;
+      --susp-text: #6B3105;
+      --high: #B91C1C;
+      --high-bg: #FEE2E2;
+      --high-text: #6E1010;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 100%;
+      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      background: var(--surface-variant);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    header.appbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+    .icon-btn:hover { background: var(--surface-variant); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      padding: 16px 16px 88px;
+      overflow-y: auto;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(11, 31, 58, 0.05);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 30px;
+      color: var(--primary);
+      letter-spacing: -0.25px;
+    }
+
+    h2 {
+      margin: 18px 0 8px;
+      font-size: 17px;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h2 span.sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    p.muted {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 15px;
+      line-height: 22px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+    }
+    .btn-primary:hover { background: #14325c; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      min-height: 48px;
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 12px 16px;
+    }
+    .btn-outline:hover { background: var(--surface-variant); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-num { font-size: 24px; font-weight: 700; }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--on-surface-variant); line-height: 16px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.low { background: var(--low-bg); color: var(--low-text); border: 1px solid rgba(27,127,59,0.25); }
+    .badge.suspicious { background: var(--susp-bg); color: var(--susp-text); border: 1px solid rgba(180,83,9,0.25); }
+    .badge.high { background: var(--high-bg); color: var(--high-text); border: 1px solid rgba(185,28,28,0.25); }
+    .badge.solid.low { background: var(--low); color: #fff; border: none; }
+    .badge.solid.suspicious { background: var(--susp); color: #fff; border: none; }
+    .badge.solid.high { background: var(--high); color: #fff; border: none; }
+
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .history-item:hover { border-color: var(--primary); }
+    .history-title { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+    .history-meta { font-size: 12px; color: var(--on-surface-variant); }
+
+    .notice {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 18px;
+    }
+
+    .error-banner {
+      background: var(--high-bg);
+      color: var(--high-text);
+      border: 1px solid rgba(185,28,28,0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .error-banner .retry-btn {
+      align-self: flex-start;
+      border: 1px solid rgba(185,28,28,0.35);
+      background: #fff;
+      color: var(--high-text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    label.field-label span.cnt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    label.field-label span.cnt.warn { color: var(--susp); }
+    label.field-label span.cnt.limit { color: var(--high); }
+
+    .body-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paste-btn {
+      border: 1px solid var(--outline-variant);
+      background: var(--primary-container);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .paste-btn:hover { background: #c5d8ff; }
+    .paste-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      margin-bottom: 4px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(11,31,58,0.12);
+    }
+    input[type="text"].invalid, textarea.invalid {
+      border-color: var(--high);
+      box-shadow: 0 0 0 2px rgba(185,28,28,0.14);
+    }
+    .field-error {
+      color: var(--high);
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 16px;
+      margin-bottom: 10px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .samples-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sample-chip {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .sample-chip:active { transform: scale(0.97); }
+    .sample-chip.safe { border-color: rgba(27,127,59,0.35); color: var(--low-text); }
+    .sample-chip.safe.active, .sample-chip.safe:hover { background: var(--low-bg); border-color: var(--low); }
+    .sample-chip.spam { border-color: rgba(180,83,9,0.35); color: var(--susp-text); }
+    .sample-chip.spam.active, .sample-chip.spam:hover { background: var(--susp-bg); border-color: var(--susp); }
+    .sample-chip.phishing { border-color: rgba(185,28,28,0.35); color: var(--high-text); }
+    .sample-chip.phishing.active, .sample-chip.phishing:hover { background: var(--high-bg); border-color: var(--high); }
+    .sample-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .scan-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(245, 247, 250, 0.88);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 24px;
+    }
+    .scan-overlay.active { display: flex; }
+    .scan-overlay-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 26px 22px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.12);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--outline-variant);
+      border-top-color: var(--primary);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+      animation: mg-spin 0.85s linear infinite;
+    }
+    @keyframes mg-spin {
+      to { transform: rotate(360deg); }
+    }
+    .chip {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--outline-variant);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; }
+    .meter-fill.low { background: var(--low); }
+    .meter-fill.suspicious { background: var(--susp); }
+    .meter-fill.high { background: var(--high); }
+
+    .url-box {
+      background: var(--surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    .flag-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .flag-pill.strong { background: var(--high-bg); color: var(--high-text); }
+    .flag-pill.weak { background: var(--susp-bg); color: var(--susp-text); }
+
+    .rec-card {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .rec-card.low {
+      background: var(--low-bg);
+      border-color: rgba(27, 127, 59, 0.35);
+      color: var(--low-text);
+    }
+    .rec-card.suspicious {
+      background: var(--susp-bg);
+      border-color: rgba(180, 83, 9, 0.35);
+      color: var(--susp-text);
+    }
+    .rec-card.high {
+      background: var(--high-bg);
+      border-color: rgba(185, 28, 28, 0.38);
+      color: var(--high-text);
+    }
+    .rec-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rec-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 21px;
+    }
+    .rec-list li { margin-bottom: 4px; }
+
+    .sender-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .auth-pill {
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-variant);
+      color: var(--on-surface-variant);
+    }
+    .auth-pill.pass { background: var(--low-bg); color: var(--low-text); border-color: rgba(27,127,59,0.28); }
+    .auth-pill.fail, .auth-pill.permerror { background: var(--high-bg); color: var(--high-text); border-color: rgba(185,28,28,0.28); }
+    .auth-pill.softfail, .auth-pill.none { background: var(--susp-bg); color: var(--susp-text); border-color: rgba(180,83,9,0.28); }
+    .auth-pill span { display: block; font-size: 11px; font-weight: 600; opacity: 0.85; margin-bottom: 2px; }
+
+    details.headers-box {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    details.headers-box summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    details.headers-box textarea {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    details.tip {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    details.tip summary {
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    details.tip p { margin: 8px 0 6px; font-size: 14px; color: var(--on-surface-variant); }
+    details.tip .example {
+      background: var(--surface-variant);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      height: 68px;
+      background: var(--surface);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 20;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dash-analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .dash-analytics-grid > .card {
+      margin-bottom: 0;
+      height: 100%;
+    }
+    .recent-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .recent-grid .history-item {
+      margin-bottom: 0;
+    }
+    .chart-layout {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .donut-wrap {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .donut-center strong { font-size: 22px; color: var(--primary); line-height: 24px; }
+    .donut-center span { font-size: 11px; color: var(--on-surface-variant); font-weight: 600; }
+    .legend-list { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 10px; }
+    .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 8px; }
+    .threat-pct-bar { height: 12px; border-radius: 999px; background: var(--outline-variant); overflow: hidden; margin-top: 10px; }
+    .threat-pct-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--susp), var(--high)); transition: width 0.35s ease; }
+    .score-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-variant);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+    }
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .type-pill.email { background: var(--primary-container); color: var(--primary); }
+    .type-pill.url { background: #E0F2FE; color: #075985; }
+    .btn-danger-outline {
+      border: 1px solid rgba(185, 28, 28, 0.45);
+      background: var(--surface);
+      color: var(--high);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger-outline:hover { background: var(--high-bg); }
+    .btn-danger-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-danger {
+      border: none;
+      background: var(--high);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #991B1B; }
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(11, 31, 58, 0.22);
+    }
+
+    /* Tablet */
+    @media (min-width: 720px) {
+      header.appbar { padding: 14px 28px; }
+      main { padding: 24px 28px 96px; }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .dash-analytics-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    /* Laptop & Desktop */
+    @media (min-width: 1080px) {
+      header.appbar { padding: 16px 36px; }
+      main { padding: 28px 36px 96px; }
+      .kpi-grid { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+      .recent-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .kpi-grid .stat-card { padding: 18px 20px; min-height: 104px; }
+      .kpi-grid .stat-num { font-size: 30px; }
+    }
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--outline-variant);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    nav.bottom-nav button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    nav.bottom-nav button.active {
+      color: var(--primary);
+      background: rgba(214, 227, 255, 0.45);
+    }
+    nav.bottom-nav button .ico { font-size: 18px; line-height: 20px; }
+
+    .live-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22C55E;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+    .live-dot.offline {
+      background: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 13px;
+    }
+    .feed-item:last-child { border-bottom: none; }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--low);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="appbar">
+      <div class="brand">
+        <div class="brand-icon">&#x1F6E1;</div>
+        <span id="headerTitle">MailGuard AI</span>
+      </div>
+      <button class="icon-btn" id="aboutBtn" title="About MailGuard AI" aria-label="About">i</button>
+    </header>
+
+    <main>
+      <!-- HOME / ADVANCED SECURITY DASHBOARD -->
+      <section id="view-home" class="view active">
+        <div class="card" style="background:linear-gradient(135deg,#0B1F3A 0%,#15345E 100%);color:#fff;border:none;">
+          <h1 style="color:#fff;">Security Dashboard</h1>
+          <p style="margin:0 0 14px;color:rgba(255,255,255,0.85);font-size:14px;line-height:20px;">
+            Real-time overview of your saved email scans, threat rate, sender reputation, and URL risk checks.
+          </p>
+          <button class="btn-primary" style="background:#fff;color:var(--primary);" onclick="switchTab('scan')">&#x1F50D; Scan an Email</button>
+          <div class="live-strip" id="liveMonitorStrip">
+            <span><span class="live-dot offline" id="liveDot"></span><span id="liveConnLbl">Connecting live stream...</span></span>
+            <span id="liveUptimeLbl">Uptime: --</span>
+            <span id="liveRateLbl">Last 1h: -- scans</span>
+            <span id="liveDbLbl">DB: --</span>
+          </div>
+        </div>
+
+        <h2>Key Metrics <span class="sub" id="totalScansLbl">0 total scans</span></h2>
+        <div class="kpi-grid">
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--primary)" id="statEmailScans">0</div>
+            <div class="stat-lbl">Email Scans</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:#1E4E8C" id="statUrlScans">0</div>
+            <div class="stat-lbl">URL Scans</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--low)" id="statSafe">0</div>
+            <div class="stat-lbl">Safe · Low Risk</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:#C2410C" id="statSpam">0</div>
+            <div class="stat-lbl">Spam</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--susp)" id="statSusp">0</div>
+            <div class="stat-lbl">Suspicious · Medium</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--high)" id="statPhish">0</div>
+            <div class="stat-lbl">Phishing · High Risk</div>
+          </div>
+        </div>
+
+        <div class="dash-analytics-grid">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+              <strong style="font-size:15px;color:var(--primary);">Threat Detection Rate</strong>
+              <strong style="font-size:22px;color:var(--high);" id="threatPctLbl">0%</strong>
+            </div>
+            <div class="threat-pct-bar">
+              <div class="threat-pct-fill" id="threatPctBar" style="width:0%;"></div>
+            </div>
+            <div class="history-meta" style="margin-top:8px;" id="threatSubLbl">Calculated from saved SQLite scan records.</div>
+            <div class="history-meta" style="margin-top:4px;" id="avgScoreLbl"></div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:700;font-size:15px;color:var(--primary);margin-bottom:12px;">Classification Breakdown</div>
+            <div id="chartContainer">
+              <p class="muted">Loading chart...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <div style="font-weight:700;font-size:15px;color:var(--primary);margin-bottom:12px;">Scan Sources &amp; Risk Distribution</div>
+          <div id="barChartContainer">
+            <p class="muted">Loading chart...</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:15px;color:var(--primary);">Live Security Event Feed</strong>
+            <span class="history-meta" id="liveFeedMeta">Real-time SSE events only (no synthetic data)</span>
+          </div>
+          <div id="liveFeedList"><p class="muted" style="font-size:13px;">Waiting for new live scan events...</p></div>
+        </div>
+
+        <h2>Recent Scan History <span class="sub">From saved records</span></h2>
+        <div class="samples-row" id="dashFilterRow">
+          <button type="button" class="chip active" data-dfilter="">All</button>
+          <button type="button" class="chip" data-dfilter="safe">Safe</button>
+          <button type="button" class="chip" data-dfilter="spam">Suspicious</button>
+          <button type="button" class="chip" data-dfilter="phishing">Phishing</button>
+        </div>
+        <div id="recentList" class="recent-grid"><p class="muted">Loading scans...</p></div>
+      </section>
+
+      <!-- SCAN -->
+      <section id="view-scan" class="view">
+        <div class="notice">
+          &#x1F512; Email text is sent to the local MailGuard Flask API for analysis. Full bodies are never saved. Remove passwords or OTPs before pasting.
+        </div>
+
+        <div id="scanError" class="error-banner" style="display:none;" role="alert">
+          <span id="scanErrorText"></span>
+          <button type="button" class="retry-btn" id="retryScanBtn">Try Again</button>
+        </div>
+
+        <div class="samples-row" aria-label="Sample email buttons">
+          <span style="font-size:12px;color:var(--on-surface-variant);align-self:center;font-weight:600;width:100%;">Try a sample email:</span>
+          <button type="button" class="sample-chip safe" data-sample="safe" onclick="loadSample('safe')">&#x2713; Safe</button>
+          <button type="button" class="sample-chip spam" data-sample="spam" onclick="loadSample('spam')">&#x26A0; Spam</button>
+          <button type="button" class="sample-chip phishing" data-sample="phishing" onclick="loadSample('phishing')">&#x2716; Phishing</button>
+        </div>
+
+        <label class="field-label" for="senderInput">
+          <span>Sender (optional)</span>
+          <span class="cnt" id="senderHint">e.g. Name &lt;user@domain.com&gt;</span>
+        </label>
+        <input type="text" id="senderInput" maxlength="320" placeholder="e.g. PayPal Support &lt;alert@fake.xyz&gt;" autocomplete="off" style="margin-bottom:10px;" />
+
+        <details class="headers-box">
+          <summary>Email authentication headers (optional — SPF / DKIM / DMARC)</summary>
+          <textarea id="headersInput" rows="3" maxlength="8000" placeholder="Paste Authentication-Results: or Received-SPF: header lines here..."></textarea>
+        </details>
+
+        <label class="field-label" for="subjectInput">
+          <span>Subject (optional)</span>
+          <span class="cnt" id="subjectCnt">0 / 300</span>
+        </label>
+        <input type="text" id="subjectInput" maxlength="300" placeholder="e.g. Account locked" autocomplete="off" />
+        <div class="field-error" id="subjectError" aria-live="polite"></div>
+
+        <label class="field-label" for="bodyInput">
+          <span>Email Body *</span>
+          <span class="body-header-actions">
+            <button type="button" class="paste-btn" id="pasteBtn">&#x1F4CB; Paste</button>
+            <span class="cnt" id="bodyCnt">0 / 10,000</span>
+          </span>
+        </label>
+        <textarea id="bodyInput" rows="7" maxlength="10000" placeholder="Paste or type the email message here..."></textarea>
+        <div class="field-error" id="bodyError" aria-live="polite"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-outline" id="clearBtn" disabled>Clear</button>
+          <button type="button" class="btn-primary" id="scanSubmitBtn">&#x1F6E1; Scan Email</button>
+        </div>
+      </section>
+
+      <div id="scanOverlay" class="scan-overlay" role="status" aria-live="polite">
+        <div class="scan-overlay-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <div style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:6px;">Checking email...</div>
+          <p class="muted" style="font-size:14px;">Analyzing wording and inspecting links without opening them.</p>
+        </div>
+      </div>
+
+      <!-- STANDALONE URL SECURITY SCANNER -->
+      <section id="view-urlscan" class="view">
+        <div class="card">
+          <h1>URL Security Scanner</h1>
+          <p class="muted" style="margin-bottom:14px;">
+            Paste any website URL to inspect it using static security heuristics. MailGuard AI <strong>never opens or visits</strong> the link.
+          </p>
+          <div class="notice" style="margin-bottom:14px;">
+            &#x1F6C8; Static heuristic check only — no live threat-intelligence feed is connected. Results are guidance, not a guarantee.
+          </div>
+
+          <div id="urlScanError" class="error-banner" style="display:none;" role="alert">
+            <span id="urlScanErrorText"></span>
+          </div>
+
+          <div class="samples-row" aria-label="Sample URL buttons">
+            <span style="font-size:12px;color:var(--on-surface-variant);align-self:center;font-weight:600;">Try sample URL:</span>
+            <button type="button" class="sample-chip safe" onclick="loadUrlSample('safe')">&#x2713; Safe URL</button>
+            <button type="button" class="sample-chip spam" onclick="loadUrlSample('suspicious')">&#x26A0; Suspicious URL</button>
+            <button type="button" class="sample-chip phishing" onclick="loadUrlSample('phishing')">&#x2716; Phishing URL</button>
+          </div>
+
+          <label class="field-label" for="standaloneUrlInput">
+            <span>Website URL *</span>
+            <span class="cnt" id="urlCnt">0 / 2,048</span>
+          </label>
+          <input type="text" id="standaloneUrlInput" maxlength="2048" placeholder="https://example.com or http://192.0.2.10/verify" autocomplete="off" />
+          <div class="field-error" id="urlFieldError" aria-live="polite"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-outline" id="clearUrlBtn" disabled>Clear</button>
+            <button type="button" class="btn-primary" id="scanUrlSubmitBtn">&#x1F517; Scan URL</button>
+          </div>
+        </div>
+
+        <div id="urlScanResult"></div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="view-result" class="view">
+        <div id="resultContent"></div>
+        <button class="btn-primary" onclick="switchTab('scan')" style="margin-top:8px;">Scan Another Email</button>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view">
+        <div class="history-toolbar">
+          <div>
+            <h1 style="margin-bottom:2px;">Scan History</h1>
+            <div class="history-meta" id="historyCountLbl">Loading saved scan records...</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn-outline" href="/export/csv" download="mailguard_scan_history.csv" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;font-size:13px;">&#x2B07; Export CSV</a>
+            <button type="button" class="btn-danger-outline" id="openClearModalBtn" disabled>&#x1F5D1; Clear History</button>
+          </div>
+        </div>
+
+        <input type="text" id="historySearchInput" placeholder="Search by subject, URL, sender, or preview..." autocomplete="off" style="margin-bottom:10px;" />
+
+        <div class="samples-row" id="typeFilterRow" style="margin-bottom:8px;">
+          <span style="font-size:12px;color:var(--on-surface-variant);align-self:center;font-weight:600;">Type:</span>
+          <button type="button" class="chip active" data-type="">All Types</button>
+          <button type="button" class="chip" data-type="email">&#x2709; Email</button>
+          <button type="button" class="chip" data-type="url">&#x1F517; URL</button>
+        </div>
+
+        <div class="samples-row" id="filterRow">
+          <span style="font-size:12px;color:var(--on-surface-variant);align-self:center;font-weight:600;">Class:</span>
+          <button type="button" class="chip active" data-filter="">All</button>
+          <button type="button" class="chip" data-filter="safe">Safe</button>
+          <button type="button" class="chip" data-filter="spam">Spam</button>
+          <button type="button" class="chip" data-filter="suspicious">Suspicious</button>
+          <button type="button" class="chip" data-filter="phishing">Phishing</button>
+        </div>
+
+        <div id="historyList" class="recent-grid"><p class="muted">Loading history...</p></div>
+        <button class="btn-outline" id="loadMoreBtn" style="width:100%;display:none;margin-top:12px;">Load more</button>
+      </section>
+
+      <!-- Clear History Confirmation Modal -->
+      <div id="clearHistoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+        <div class="modal-card">
+          <h2 id="clearModalTitle" style="margin-top:0;color:var(--high);">Clear all scan history?</h2>
+          <p class="muted" id="clearModalBody" style="margin-bottom:18px;">
+            This will permanently delete all saved email and URL scan records from SQLite. This action cannot be undone.
+          </p>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn-outline" id="cancelClearBtn">Cancel</button>
+            <button type="button" class="btn-danger" id="confirmClearBtn">Delete All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEARN -->
+      <section id="view-learn" class="view">
+        <p class="muted" style="margin-bottom:12px;">
+          Short, practical tips to spot spam and phishing before you act. Available offline.
+        </p>
+        <details class="tip" open>
+          <summary>1. Check the sender's full address</summary>
+          <p>Display names can be faked easily. Compare the full domain after '@' with the organisation's official domain.</p>
+          <div class="example">Example: support@college-fee-pay.example is not your college's real official domain.</div>
+        </details>
+        <details class="tip">
+          <summary>2. Watch for urgency</summary>
+          <p>Scammers pressure you to act immediately so you do not stop to verify the message.</p>
+          <div class="example">Example: "Account closes in 2 hours! Verify immediately to avoid suspension."</div>
+        </details>
+        <details class="tip">
+          <summary>3. Inspect links before trusting</summary>
+          <p>Be cautious of numeric IP addresses, misspelled brand names, shortened links, or addresses containing "@".</p>
+          <div class="example">Example: http://bank.com@198.51.100.7/pay sends you to 198.51.100.7, not bank.com.</div>
+        </details>
+        <details class="tip">
+          <summary>4. Protect passwords and OTPs</summary>
+          <p>Genuine banks, colleges, and services never ask for your password, PIN, or OTP by email.</p>
+          <div class="example">Example: "Reply with your 6-digit OTP to complete KYC" is always a red flag.</div>
+        </details>
+        <details class="tip">
+          <summary>5. Verify prizes and offers</summary>
+          <p>Unexpected lotteries, huge discounts, or instant work-from-home promises are common spam or bait.</p>
+          <div class="example">Example: "Congratulations! You won a free laptop. Claim before Friday."</div>
+        </details>
+        <details class="tip">
+          <summary>6. Report and delete</summary>
+          <p>Do not reply or click links. Reach the organisation through its official website or phone number.</p>
+          <div class="example">Tip: Report suspicious campus emails to your college IT helpdesk.</div>
+        </details>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="view-about" class="view">
+        <div class="card">
+          <div style="font-weight:700;font-size:18px;color:var(--primary);margin-bottom:6px;">MailGuard AI v1.0.0</div>
+          <p class="muted" id="healthStatus"><span class="status-dot"></span>Checking server status...</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">How detection works</div>
+          <p class="muted">Text is analysed with a TF-IDF + Logistic Regression pipeline (3 classes: safe, spam, phishing) combined with static URL heuristics (IP host, @ symbol, lookalike brand, punycode, shortener, many subdomains, plain HTTP, long URL). Links are never fetched or opened.</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">Limitations & privacy</div>
+          <p class="muted">False positives can flag genuine urgent notices; false negatives can miss clever new attacks. Only masked subjects, 60-character previews, verdicts, reasons, and masked URLs are stored in SQLite. Shared history without accounts is for demo use only.</p>
+        </div>
+        <button class="btn-outline" style="width:100%;" onclick="switchTab('home')">Back to Home</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="active" data-tab="home" onclick="switchTab('home')"><span class="ico">&#x2302;</span>Home</button>
+      <button data-tab="scan" onclick="switchTab('scan')"><span class="ico">&#x1F50D;</span>Scan</button>
+      <button data-tab="urlscan" onclick="switchTab('urlscan')"><span class="ico">&#x1F517;</span>URLs</button>
+      <button data-tab="history" onclick="switchTab('history')"><span class="ico">&#x1F552;</span>History</button>
+      <button data-tab="learn" onclick="switchTab('learn')"><span class="ico">&#x1F393;</span>Learn</button>
+    </nav>
+  </div>
+
+  <script>
+    const STRONG_FLAGS = new Set(['ip_host', 'at_symbol', 'lookalike_brand', 'punycode']);
+    const FLAG_LABELS = {
+      ip_host: 'Numeric IP host',
+      at_symbol: 'Contains @',
+      lookalike_brand: 'Lookalike brand',
+      punycode: 'Punycode domain',
+      shortener: 'Shortened link',
+      many_subdomains: 'Many subdomains',
+      no_https: 'Not HTTPS',
+      long_url: 'Unusually long',
+      suspicious_tld: 'Suspicious TLD',
+      suspicious_pattern: 'Suspicious pattern',
+      encoded_obfuscation: 'Encoded obfuscation',
+      unreadable: 'Unreadable link',
+    };
+    const RISK_LABEL = { low: 'Low Risk', suspicious: 'Suspicious', high: 'High Risk' };
+    const RISK_ICON = { low: '&#x2713;', suspicious: '&#x26A0;', high: '&#x2716;' };
+    const VERDICT_LABEL = {
+      safe: 'No obvious threats found',
+      spam: 'Spam',
+      phishing: 'Phishing',
+    };
+
+    const SAMPLES = {
+      safe: {
+        sender: 'Priya Sharma <priya@college.edu>',
+        headers: 'Authentication-Results: spf=pass dkim=pass dmarc=pass',
+        subject: 'Lab record submission',
+        body: 'Please submit your lab record on Friday before 4 PM. Thanks, Priya.',
+      },
+      spam: {
+        sender: 'Deals Team <promo9988@deals-offer.xyz>',
+        headers: '',
+        subject: '70% off today only',
+        body: 'Buy now and get extra cashback. Limited stock. Order at http://deals.example.com/1234',
+      },
+      phishing: {
+        sender: 'SampleBank Support <alert@samplebank-secure.invalid>',
+        headers: 'Authentication-Results: spf=fail dkim=fail dmarc=fail',
+        subject: 'Account locked',
+        body: 'Urgent: verify your password within 2 hours at http://192.0.2.10/verify or your account will be closed.',
+      },
+    };
+
+    let currentFilter = '';
+    let currentTypeFilter = '';
+    let currentSearchQuery = '';
+    let dashboardFilter = '';
+    let historyItems = [];
+    let historyTotal = 0;
+    const scanRecordCache = new Map();
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtDate(iso) {
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('nav.bottom-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === name);
+      });
+      const titles = {
+        home: 'MailGuard AI',
+        scan: 'Scan Email',
+        urlscan: 'URL Security Scanner',
+        result: 'Result',
+        history: 'Scan History',
+        learn: 'Security Awareness',
+        about: 'About',
+      };
+      document.getElementById('headerTitle').textContent = titles[name] || 'MailGuard AI';
+      if (name === 'home') loadHome();
+      if (name === 'history') loadHistory(true);
+      if (name === 'about') checkHealth();
+    }
+
+    document.getElementById('aboutBtn').addEventListener('click', () => switchTab('about'));
+
+    function badgeHtml(level, solid = false) {
+      const lv = RISK_LABEL[level] ? level : 'low';
+      return `<span class="badge ${lv} ${solid ? 'solid' : ''}">${RISK_ICON[lv]} ${RISK_LABEL[lv]}</span>`;
+    }
+
+    function renderHistoryTile(item, showPreview = true) {
+      const isUrlScan = item.scan_type === 'url' || item.sender === 'URL Scanner';
+      const typePill = isUrlScan
+        ? '<span class="type-pill url">&#x1F517; URL</span>'
+        : '<span class="type-pill email">&#x2709; Email</span>';
+      const subj = item.subject ? esc(item.subject) : '(No subject)';
+      const sender = (!isUrlScan && item.sender && item.sender !== 'Unknown')
+        ? `<div class="history-meta">From: <strong>${esc(item.sender)}</strong></div>`
+        : '';
+      const preview = showPreview && item.preview && !isUrlScan
+        ? `<div class="history-meta">${esc(item.preview)}</div>`
+        : '';
+      const classLabel = (item.prediction === 'phishing' || item.risk_level === 'high')
+        ? 'Phishing'
+        : (item.prediction === 'spam'
+          ? 'Spam'
+          : (item.risk_level === 'suspicious' ? 'Suspicious' : 'Safe'));
+      const itemBadge = (item.prediction === 'spam' && item.risk_level !== 'high')
+        ? '<span class="badge suspicious">&#x26A0; Spam</span>'
+        : (item.risk_level === 'suspicious'
+          ? '<span class="badge suspicious">&#x26A0; Medium Risk</span>'
+          : badgeHtml(item.risk_level));
+      const scoreChip = (typeof item.threat_score === 'number')
+        ? `<span class="score-pill">Risk ${item.threat_score}%</span>`
+        : '<span class="score-pill">Score N/A</span>';
+      if (item && item.id != null) {
+        scanRecordCache.set(String(item.id), item);
+      }
+      return `
+        <div class="history-item" role="button" tabindex="0" data-scan-id="${esc(item.id)}">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+              ${typePill}
+              <span class="history-meta" style="font-weight:700;color:var(--primary);">${classLabel}</span>
+            </div>
+            <div class="history-title" style="word-break:break-word;">${subj}</div>
+            ${sender}
+            ${preview}
+            <div class="history-meta" style="margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${fmtDate(item.created_at)}</span>
+              ${scoreChip}
+            </div>
+          </div>
+          ${itemBadge}
+        </div>`;
+    }
+
+    function renderDonutChart(safe, spam, phishing, total) {
+      const el = document.getElementById('chartContainer');
+      if (!total) {
+        el.innerHTML = '<p class="muted">No scan records yet. Run your first email scan to populate the classification chart.</p>';
+        return;
+      }
+      const r = 46;
+      const c = 2 * Math.PI * r;
+      const safeLen = (safe / total) * c;
+      const spamLen = (spam / total) * c;
+      const phishLen = (phishing / total) * c;
+      const pct = n => `${Math.round((n / total) * 100)}%`;
+
+      el.innerHTML = `
+        <div class="chart-layout">
+          <div class="donut-wrap" role="img" aria-label="Email classification breakdown chart">
+            <svg viewBox="0 0 120 120" width="124" height="124">
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="#E1E2EA" stroke-width="14"></circle>
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="#1B7F3B" stroke-width="14"
+                stroke-dasharray="${safeLen} ${c}" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="#B45309" stroke-width="14"
+                stroke-dasharray="${spamLen} ${c}" stroke-dashoffset="${-safeLen}" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="#B91C1C" stroke-width="14"
+                stroke-dasharray="${phishLen} ${c}" stroke-dashoffset="${-(safeLen + spamLen)}" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="donut-center">
+              <strong>${total}</strong>
+              <span>Scans</span>
+            </div>
+          </div>
+          <div class="legend-list">
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background:var(--low);"></span>Safe</span>
+              <strong>${safe} (${pct(safe)})</strong>
+            </div>
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background:var(--susp);"></span>Suspicious</span>
+              <strong>${spam} (${pct(spam)})</strong>
+            </div>
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background:var(--high);"></span>Phishing</span>
+              <strong>${phishing} (${pct(phishing)})</strong>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderBarChart(emailScans, urlScans, riskLow, riskSusp, riskHigh, total) {
+      const el = document.getElementById('barChartContainer');
+      if (!el) return;
+      if (!total) {
+        el.innerHTML = '<p class="muted">No scan records yet. Scan an email or URL to view distribution bars.</p>';
+        return;
+      }
+      const pct = n => total > 0 ? Math.round((n / total) * 100) : 0;
+      const row = (label, count, color) => `
+        <div class="bar-row">
+          <div class="bar-label-row">
+            <span>${esc(label)}</span>
+            <span>${count} (${pct(count)}%)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct(count)}%;background:${color};"></div>
+          </div>
+        </div>`;
+      el.innerHTML =
+        row('Email Scans', emailScans, '#0B1F3A') +
+        row('URL Scans', urlScans, '#1E4E8C') +
+        row('Low Risk', riskLow, '#1B7F3B') +
+        row('Suspicious / Medium Risk', riskSusp, '#B45309') +
+        row('High Risk', riskHigh, '#B91C1C');
+    }
+
+    async function loadHome() {
+      try {
+        const params = new URLSearchParams({ limit: '6', offset: '0' });
+        if (dashboardFilter) params.set('prediction', dashboardFilter);
+        const [statsRes, histRes] = await Promise.all([
+          fetch('/stats'),
+          fetch('/history?' + params.toString()),
+        ]);
+        const stats = await statsRes.json();
+        const hist = await histRes.json();
+        const total = stats.total ?? 0;
+        const emailScans = stats.email_scans ?? total;
+        const urlScans = stats.url_scans ?? 0;
+        const safe = stats.safe ?? 0;
+        const spam = stats.spam ?? 0;
+        const phishing = stats.phishing ?? 0;
+        const riskLow = stats.risk_low ?? safe;
+        const riskSusp = stats.risk_suspicious ?? spam;
+        const riskHigh = stats.risk_high ?? phishing;
+        const cat = stats.category_counts || {};
+        const catSafe = cat.safe ?? (stats.safe ?? 0);
+        const catSpam = cat.spam ?? (stats.spam ?? 0);
+        const catSusp = cat.suspicious ?? 0;
+        const catPhish = cat.phishing ?? (stats.phishing ?? 0);
+        const threatPct = typeof stats.threat_detection_percentage === 'number'
+          ? stats.threat_detection_percentage
+          : (total > 0 ? Math.round(((spam + phishing) / total) * 1000) / 10 : 0);
+
+        document.getElementById('statEmailScans').textContent = emailScans;
+        document.getElementById('statUrlScans').textContent = urlScans;
+        document.getElementById('statSafe').textContent = catSafe;
+        document.getElementById('statSpam').textContent = catSpam;
+        document.getElementById('statSusp').textContent = catSusp;
+        document.getElementById('statPhish').textContent = catPhish;
+        document.getElementById('totalScansLbl').textContent = `${total} total scans`;
+        document.getElementById('threatPctLbl').textContent = `${threatPct}%`;
+        document.getElementById('threatPctBar').style.width = `${Math.min(100, Math.max(0, threatPct))}%`;
+        document.getElementById('threatSubLbl').textContent = total > 0
+          ? `${spam + phishing} of ${total} saved scans classified as Spam/Suspicious or Phishing.`
+          : 'No scan records yet. Run your first scan to compute real threat statistics.';
+        const avgEl = document.getElementById('avgScoreLbl');
+        if (avgEl) {
+          avgEl.textContent = (typeof stats.average_threat_score === 'number')
+            ? `Average saved risk score: ${stats.average_threat_score}%`
+            : '';
+        }
+
+        renderDonutChart(safe, spam, phishing, total);
+        renderBarChart(emailScans, urlScans, riskLow, riskSusp, riskHigh, total);
+
+        const el = document.getElementById('recentList');
+        el.innerHTML = hist.items && hist.items.length
+          ? hist.items.map(i => renderHistoryTile(i, false)).join('')
+          : `<div class="card"><p class="muted">${dashboardFilter ? 'No scans match this filter.' : 'No scans yet. Tap Scan an Email to run your first check.'}</p></div>`;
+      } catch {
+        document.getElementById('recentList').innerHTML = '<div class="error-banner">Could not load dashboard data from server.</div>';
+      }
+    }
+
+    document.querySelectorAll('#dashFilterRow .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dashFilterRow .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        dashboardFilter = btn.dataset.dfilter || '';
+        loadHome();
+      });
+    });
+
+    async function loadHistory(reset = true) {
+      const offset = reset ? 0 : historyItems.length;
+      const params = new URLSearchParams({ limit: '20', offset: String(offset) });
+      if (currentFilter === 'suspicious') {
+        params.set('risk_level', 'suspicious');
+      } else if (currentFilter) {
+        params.set('prediction', currentFilter);
+      }
+      if (currentTypeFilter) params.set('scan_type', currentTypeFilter);
+      if (currentSearchQuery) params.set('q', currentSearchQuery);
+
+      try {
+        const res = await fetch('/history?' + params.toString());
+        const data = await res.json();
+        historyItems = reset ? data.items : historyItems.concat(data.items);
+        historyTotal = data.total ?? 0;
+        const countLbl = document.getElementById('historyCountLbl');
+        if (countLbl) {
+          countLbl.textContent = historyTotal === 0
+            ? 'No matching scan records'
+            : `Showing ${historyItems.length} of ${historyTotal} saved scan${historyTotal === 1 ? '' : 's'}`;
+        }
+        const clearBtnEl = document.getElementById('openClearModalBtn');
+        if (clearBtnEl) {
+          clearBtnEl.disabled = historyTotal === 0 && !currentFilter && !currentTypeFilter && !currentSearchQuery;
+        }
+        const el = document.getElementById('historyList');
+        el.innerHTML = historyItems.length
+          ? historyItems.map(i => renderHistoryTile(i, true)).join('')
+          : '<div class="card"><p class="muted">No scan records match your current search or filters.</p></div>';
+        const more = document.getElementById('loadMoreBtn');
+        if (historyItems.length < historyTotal) {
+          more.style.display = 'block';
+          more.textContent = `Load more (${historyTotal - historyItems.length} left)`;
+        } else {
+          more.style.display = 'none';
+        }
+      } catch {
+        document.getElementById('historyList').innerHTML = '<div class="error-banner">Could not load history.</div>';
+      }
+    }
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => loadHistory(false));
+    function bindHistoryCardClicks(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.addEventListener('click', event => {
+        const card = event.target.closest('.history-item[data-scan-id]');
+        if (!card) return;
+        const record = scanRecordCache.get(card.getAttribute('data-scan-id'));
+        if (record) showResult(record);
+      });
+      container.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target.closest('.history-item[data-scan-id]');
+        if (!card) return;
+        event.preventDefault();
+        const record = scanRecordCache.get(card.getAttribute('data-scan-id'));
+        if (record) showResult(record);
+      });
+    }
+    bindHistoryCardClicks('recentList');
+    bindHistoryCardClicks('historyList');
+    document.querySelectorAll('#filterRow .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterRow .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        loadHistory(true);
+      });
+    });
+    document.querySelectorAll('#typeFilterRow .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#typeFilterRow .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTypeFilter = btn.dataset.type || '';
+        loadHistory(true);
+      });
+    });
+
+    let searchDebounce = null;
+    document.getElementById('historySearchInput').addEventListener('input', e => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        currentSearchQuery = e.target.value.trim();
+        loadHistory(true);
+      }, 200);
+    });
+
+    const clearHistoryModal = document.getElementById('clearHistoryModal');
+    const openClearModalBtn = document.getElementById('openClearModalBtn');
+    const cancelClearBtn = document.getElementById('cancelClearBtn');
+    const confirmClearBtn = document.getElementById('confirmClearBtn');
+    openClearModalBtn.addEventListener('click', () => {
+      clearHistoryModal.classList.add('active');
+    });
+    cancelClearBtn.addEventListener('click', () => {
+      clearHistoryModal.classList.remove('active');
+    });
+    confirmClearBtn.addEventListener('click', async () => {
+      confirmClearBtn.disabled = true;
+      confirmClearBtn.textContent = 'Deleting...';
+      try {
+        const res = await fetch('/history', { method: 'DELETE' });
+        if (res.ok) {
+          currentFilter = '';
+          currentTypeFilter = '';
+          currentSearchQuery = '';
+          document.getElementById('historySearchInput').value = '';
+          document.querySelectorAll('#filterRow .chip').forEach(b => b.classList.toggle('active', !b.dataset.filter));
+          document.querySelectorAll('#typeFilterRow .chip').forEach(b => b.classList.toggle('active', !b.dataset.type));
+          await Promise.all([loadHistory(true), loadHome()]);
+        }
+      } finally {
+        confirmClearBtn.disabled = false;
+        confirmClearBtn.textContent = 'Delete All';
+        clearHistoryModal.classList.remove('active');
+      }
+    });
+
+    const MAX_SUBJECT = 300;
+    const MAX_BODY = 10000;
+    const SCAN_TIMEOUT_MS = 15000;
+
+    const subjectInput = document.getElementById('subjectInput');
+    const bodyInput = document.getElementById('bodyInput');
+    const senderInput = document.getElementById('senderInput');
+    const headersInput = document.getElementById('headersInput');
+    const subjectCnt = document.getElementById('subjectCnt');
+    const bodyCnt = document.getElementById('bodyCnt');
+    const subjectError = document.getElementById('subjectError');
+    const bodyError = document.getElementById('bodyError');
+    const scanError = document.getElementById('scanError');
+    const scanErrorText = document.getElementById('scanErrorText');
+    const clearBtn = document.getElementById('clearBtn');
+    const scanSubmitBtn = document.getElementById('scanSubmitBtn');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const scanOverlay = document.getElementById('scanOverlay');
+    let isScanning = false;
+
+    function updateCounter(el, len, max) {
+      el.textContent = `${len.toLocaleString()} / ${max.toLocaleString()}`;
+      el.classList.remove('warn', 'limit');
+      if (len >= max) {
+        el.classList.add('limit');
+      } else if (len >= max * 0.9) {
+        el.classList.add('warn');
+      }
+    }
+
+    function syncScannerState() {
+      updateCounter(subjectCnt, subjectInput.value.length, MAX_SUBJECT);
+      updateCounter(bodyCnt, bodyInput.value.length, MAX_BODY);
+      clearBtn.disabled = isScanning || (
+        !subjectInput.value && !bodyInput.value && !senderInput.value && !headersInput.value
+      );
+    }
+
+    function clearFieldErrors() {
+      subjectError.textContent = '';
+      bodyError.textContent = '';
+      subjectInput.classList.remove('invalid');
+      bodyInput.classList.remove('invalid');
+    }
+
+    function showScanApiError(msg) {
+      scanErrorText.textContent = msg;
+      scanError.style.display = 'flex';
+    }
+
+    function setScanning(active) {
+      isScanning = active;
+      scanOverlay.classList.toggle('active', active);
+      subjectInput.disabled = active;
+      bodyInput.disabled = active;
+      senderInput.disabled = active;
+      headersInput.disabled = active;
+      pasteBtn.disabled = active;
+      scanSubmitBtn.disabled = active;
+      document.querySelectorAll('.sample-chip').forEach(btn => { btn.disabled = active; });
+      scanSubmitBtn.innerHTML = active ? 'Scanning...' : '&#x1F6E1; Scan Email';
+      syncScannerState();
+    }
+
+    senderInput.addEventListener('input', syncScannerState);
+    headersInput.addEventListener('input', syncScannerState);
+
+    subjectInput.addEventListener('input', () => {
+      document.querySelectorAll('.sample-chip').forEach(b => b.classList.remove('active'));
+      if (subjectInput.value.length <= MAX_SUBJECT) {
+        subjectError.textContent = '';
+        subjectInput.classList.remove('invalid');
+      }
+      syncScannerState();
+    });
+
+    bodyInput.addEventListener('input', () => {
+      document.querySelectorAll('.sample-chip').forEach(b => b.classList.remove('active'));
+      if (bodyInput.value.trim().length > 0 && bodyInput.value.length <= MAX_BODY) {
+        bodyError.textContent = '';
+        bodyInput.classList.remove('invalid');
+      }
+      scanError.style.display = 'none';
+      syncScannerState();
+    });
+
+    pasteBtn.addEventListener('click', async () => {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        bodyError.textContent = 'Clipboard access unavailable in this browser. Press Ctrl+V to paste.';
+        return;
+      }
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) {
+          bodyError.textContent = 'Clipboard is empty.';
+          return;
+        }
+        bodyInput.value = text.slice(0, MAX_BODY);
+        clearFieldErrors();
+        scanError.style.display = 'none';
+        syncScannerState();
+      } catch {
+        bodyError.textContent = 'Clipboard permission denied. Press Ctrl+V to paste.';
+      }
+    });
+
+    function loadSample(kind) {
+      if (isScanning || !SAMPLES[kind]) return;
+      senderInput.value = SAMPLES[kind].sender || '';
+      headersInput.value = SAMPLES[kind].headers || '';
+      subjectInput.value = SAMPLES[kind].subject;
+      bodyInput.value = SAMPLES[kind].body;
+      clearFieldErrors();
+      scanError.style.display = 'none';
+      document.querySelectorAll('.sample-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sample === kind);
+      });
+      syncScannerState();
+    }
+
+    clearBtn.addEventListener('click', () => {
+      if (isScanning || (!subjectInput.value && !bodyInput.value && !senderInput.value && !headersInput.value)) return;
+      senderInput.value = '';
+      headersInput.value = '';
+      subjectInput.value = '';
+      bodyInput.value = '';
+      clearFieldErrors();
+      scanError.style.display = 'none';
+      document.querySelectorAll('.sample-chip').forEach(b => b.classList.remove('active'));
+      syncScannerState();
+      bodyInput.focus();
+    });
+
+    async function runEmailScan() {
+      if (isScanning) return;
+      clearFieldErrors();
+      scanError.style.display = 'none';
+
+      const subject = subjectInput.value.trim();
+      const body = bodyInput.value.trim();
+      let valid = true;
+
+      if (subject.length > MAX_SUBJECT) {
+        subjectError.textContent = `Subject is too long (max ${MAX_SUBJECT} characters).`;
+        subjectInput.classList.add('invalid');
+        valid = false;
+      }
+
+      if (!body) {
+        bodyError.textContent = 'Enter the email text to scan.';
+        bodyInput.classList.add('invalid');
+        bodyInput.focus();
+        valid = false;
+      } else if (body.length > MAX_BODY) {
+        bodyError.textContent = `Email body exceeds ${MAX_BODY.toLocaleString()} characters.`;
+        bodyInput.classList.add('invalid');
+        bodyInput.focus();
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      setScanning(true);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), SCAN_TIMEOUT_MS);
+
+      try {
+        const res = await fetch('/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subject,
+            body,
+            sender: senderInput.value.trim(),
+            headers: headersInput.value.trim(),
+          }),
+          signal: controller.signal,
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
+
+        if (!res.ok) {
+          const msg = data?.error?.message;
+          if (res.status === 429) {
+            showScanApiError(msg || 'Too many scans in a short time. Please wait a minute and try again.');
+          } else if (res.status === 503) {
+            showScanApiError(msg || 'The classification model is not loaded on the server yet.');
+          } else if (res.status === 400 || res.status === 413 || res.status === 415) {
+            showScanApiError(msg || 'Please check your email text and try again.');
+          } else {
+            showScanApiError(msg || `Server error (${res.status}). Your text has been kept.`);
+          }
+          return;
+        }
+        showResult(data);
+        // Automatically refresh dashboard statistics & chart after every new scan
+        loadHome();
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          showScanApiError('The scan took too long and timed out. Your text has been kept.');
+        } else {
+          showScanApiError('Could not reach the Flask server. Make sure it is running on http://127.0.0.1:5000.');
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        setScanning(false);
+      }
+    }
+
+    scanSubmitBtn.addEventListener('click', runEmailScan);
+    document.getElementById('retryScanBtn').addEventListener('click', runEmailScan);
+    syncScannerState();
+
+    function showResult(data) {
+      const pct = Math.round((Number(data.confidence) || 0) * 100);
+      const lv = data.risk_level || 'low';
+      const hasScore = typeof data.threat_score === 'number' || typeof data.risk_percentage === 'number';
+      const threatScore = hasScore
+        ? Math.max(0, Math.min(100, Math.round(Number(data.threat_score ?? data.risk_percentage))))
+        : null;
+      const keywords = Array.isArray(data.suspicious_keywords) ? data.suspicious_keywords : [];
+      const keywordFindings = Array.isArray(data.keyword_findings) ? data.keyword_findings : [];
+      const advice = data.recommended_action || (
+        lv === 'high'
+          ? 'Do not click links or reply. Contact the organisation through its official channel.'
+          : lv === 'suspicious'
+          ? 'Treat with caution and verify the sender before acting.'
+          : 'No obvious threats found. Stay careful with unexpected requests.'
+      );
+      const safetyTips = Array.isArray(data.safety_recommendations) && data.safety_recommendations.length
+        ? data.safety_recommendations
+        : [advice];
+      const reasons = (data.reasons && data.reasons.length)
+        ? data.reasons
+        : ['No obvious threats found in the text or links.'];
+      const urls = data.urls || [];
+
+      const threatScoreHtml = threatScore !== null ? `
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>Risk percentage (Threat score)</span><span>${threatScore}%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill ${lv}" style="width:${threatScore}%"></div></div>
+        </div>` : '';
+
+      const categoryMap = {};
+      keywordFindings.forEach(item => {
+        if (item && item.keyword) categoryMap[item.keyword] = item.category || '';
+      });
+      const keywordHtml = keywords.length
+        ? `<div class="card">${keywords.map(kw => {
+            const cat = categoryMap[kw];
+            const cls = (cat === 'credential' || cat === 'urgency' || cat === 'verification') ? 'strong' : 'weak';
+            const suffix = cat ? ` · ${esc(cat)}` : '';
+            return `<span class="flag-pill ${cls}">${esc(kw)}${suffix}</span>`;
+          }).join('')}</div>`
+        : '<div class="card"><p class="muted">No suspicious keywords detected.</p></div>';
+
+      const urlRiskBadge = level => {
+        const l = (level || '').toLowerCase();
+        if (l === 'malicious') return '<span class="badge high">&#x2716; Malicious</span>';
+        if (l === 'suspicious') return '<span class="badge suspicious">&#x26A0; Suspicious</span>';
+        return '<span class="badge low">&#x2713; Safe</span>';
+      };
+
+      const urlHtml = urls.length
+        ? urls.map(u => {
+            const flagList = u.flags || [];
+            const inferredLevel = u.risk_level || (
+              flagList.some(f => STRONG_FLAGS.has(f)) ? 'malicious' : (flagList.length ? 'suspicious' : 'safe')
+            );
+            const flags = flagList.map(f => {
+              const cls = STRONG_FLAGS.has(f) ? 'strong' : 'weak';
+              return `<span class="flag-pill ${cls}">${esc(FLAG_LABELS[f] || f)}</span>`;
+            }).join('');
+            const expList = Array.isArray(u.explanations) && u.explanations.length
+              ? `<div style="margin-top:6px;">${u.explanations.map(e => `<div class="history-meta">• ${esc(e)}</div>`).join('')}</div>`
+              : '';
+            const sourceNote = u.threat_intel_verified
+              ? 'Verified threat intelligence'
+              : 'Static heuristic check only (not verified by live threat intelligence).';
+            return `<div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <strong style="font-size:12px;color:var(--on-surface-variant);">URL Security</strong>
+                ${urlRiskBadge(inferredLevel)}
+              </div>
+              <div class="url-box">${esc(u.url)}</div>
+              ${flags || '<span class="history-meta">No heuristic warning flags.</span>'}
+              ${expList}
+              <div class="history-meta" style="margin-top:6px;opacity:0.85;">&#x1F6C8; ${esc(sourceNote)}</div>
+            </div>`;
+          }).join('')
+        : '<div class="card"><p class="muted">No suspicious URLs found in this email.</p></div>';
+
+      const recMeta = {
+        low: { icon: '&#x2713;', title: 'Safety Recommendation — Low Risk' },
+        suspicious: { icon: '&#x26A0;', title: 'Spam Warning — Proceed with Caution' },
+        high: { icon: '&#x2716;', title: 'High-Risk Warning — Phishing Suspected' },
+      }[lv] || { icon: '&#x26A0;', title: 'Safety Recommendation' };
+
+      const defaultTipsByLevel = {
+        low: [
+          'No suspicious activity was detected in this email.',
+          'Continue using normal caution with unexpected requests or unfamiliar senders.',
+        ],
+        suspicious: [
+          'Do not reply to this sender or subscribe to unexpected offers.',
+          'Avoid clicking suspicious or unverified links.',
+          'Report this email as spam if it is unwanted.',
+        ],
+        high: [
+          'Do not click any links in this email.',
+          'Never share passwords, PINs, card details, or OTPs over email.',
+          'Do not open or download any unexpected attachments.',
+          'Report this email as phishing and delete it.',
+        ],
+      };
+
+      const effectiveTips = Array.isArray(data.safety_recommendations) && data.safety_recommendations.length
+        ? data.safety_recommendations
+        : (defaultTipsByLevel[lv] || [advice]);
+
+      const senderRep = data.sender_reputation || {
+        status: 'unknown',
+        email: 'Unknown',
+        domain: 'Unknown',
+        risk_level: 'unknown',
+        authentication: { spf: 'Unknown', dkim: 'Unknown', dmarc: 'Unknown' },
+        reasons: ['Sender information was not provided for this scan.'],
+      };
+      const sAuth = senderRep.authentication || { spf: 'Unknown', dkim: 'Unknown', dmarc: 'Unknown' };
+      const sRisk = senderRep.risk_level || 'unknown';
+      const sBadge = sRisk === 'unknown'
+        ? '<span class="badge" style="background:var(--surface-variant);color:var(--on-surface-variant);border:1px solid var(--outline-variant);">? Unknown</span>'
+        : badgeHtml(sRisk);
+      const authClass = val => {
+        const v = String(val || 'Unknown').toLowerCase();
+        if (v === 'pass' || v === 'bestguesspass') return 'pass';
+        if (v === 'fail' || v === 'permerror') return 'fail';
+        if (v === 'softfail' || v === 'none') return 'softfail';
+        return '';
+      };
+      const senderReasonsHtml = (senderRep.reasons || [])
+        .map(r => `<div class="history-meta" style="margin-top:4px;">• ${esc(r)}</div>`)
+        .join('');
+      const senderHtml = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--primary);">${esc(senderRep.email || 'Unknown')}</strong>
+            ${sBadge}
+          </div>
+          <div class="history-meta">Domain: <strong>${esc(senderRep.domain || 'Unknown')}</strong></div>
+          <div class="sender-grid">
+            <div class="auth-pill ${authClass(sAuth.spf)}"><span>SPF</span>${esc(String(sAuth.spf || 'Unknown').toUpperCase())}</div>
+            <div class="auth-pill ${authClass(sAuth.dkim)}"><span>DKIM</span>${esc(String(sAuth.dkim || 'Unknown').toUpperCase())}</div>
+            <div class="auth-pill ${authClass(sAuth.dmarc)}"><span>DMARC</span>${esc(String(sAuth.dmarc || 'Unknown').toUpperCase())}</div>
+          </div>
+          ${senderReasonsHtml}
+        </div>`;
+
+      const spamAnalysis = data.spam_analysis || null;
+      const spamCatLabels = {
+        misleading_offer: 'Misleading offer',
+        promotional_spam: 'Promotional spam',
+        bulk_message: 'Bulk message',
+        excessive_ads: 'Excessive ads',
+        currency_bait: 'Currency bait',
+        caps_shouting: 'ALL-CAPS shouting',
+      };
+      let spamHtml = '';
+      if (spamAnalysis && typeof spamAnalysis === 'object') {
+        const sIsSpam = spamAnalysis.is_spam === true;
+        const sScore = Math.max(0, Math.min(100, Math.round(Number(spamAnalysis.spam_score) || 0)));
+        const sLvl = sIsSpam ? 'suspicious' : 'low';
+        const sPill = sIsSpam
+          ? '<span class="badge suspicious solid">&#x26A0; Spam Detected</span>'
+          : '<span class="badge low">&#x2713; Not Spam</span>';
+        const sIndicators = Array.isArray(spamAnalysis.indicators) ? spamAnalysis.indicators : [];
+        const sIndHtml = sIndicators.length
+          ? `<div style="margin:8px 0 4px;">${sIndicators.map(ind => {
+              const label = spamCatLabels[ind.category] || ind.category || 'Spam indicator';
+              return `<span class="flag-pill weak">${esc(label)}</span>`;
+            }).join('')}</div>`
+          : '';
+        const sReasonsHtml = (Array.isArray(spamAnalysis.reasons) ? spamAnalysis.reasons : [])
+          .map(r => `<div class="history-meta" style="margin-top:4px;">• ${esc(r)}</div>`)
+          .join('');
+        spamHtml = `
+          <h2>Spam Email Detection</h2>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:14px;color:var(--primary);">Spam Classification</strong>
+              ${sPill}
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Spam score</span><span>${sScore}%</span>
+            </div>
+            <div class="meter-track" style="margin-bottom:8px;">
+              <div class="meter-fill ${sLvl}" style="width:${sScore}%"></div>
+            </div>
+            ${sIndHtml}
+            ${sReasonsHtml}
+          </div>`;
+      }
+
+      const topBadge = (data.prediction === 'phishing' || lv === 'high')
+        ? '<span class="badge high solid">&#x2716; Phishing · High Risk</span>'
+        : (data.prediction === 'spam'
+          ? '<span class="badge suspicious solid">&#x26A0; Spam</span>'
+          : (lv === 'suspicious'
+            ? '<span class="badge suspicious solid">&#x26A0; Suspicious · Medium Risk</span>'
+            : '<span class="badge low solid">&#x2713; Safe · Low Risk</span>'));
+      const topVerdict = (data.prediction === 'phishing' || lv === 'high')
+        ? 'Phishing'
+        : (data.prediction === 'spam'
+          ? 'Spam'
+          : (lv === 'suspicious' ? 'Suspicious' : 'No obvious threats found'));
+
+      const tipsHtml = effectiveTips.map(tip => `<li>${esc(tip)}</li>`).join('');
+
+      document.getElementById('resultContent').innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+            ${topBadge}
+            <strong style="font-size:18px;">${esc(topVerdict)}</strong>
+          </div>
+          ${threatScoreHtml}
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+            <span>Model confidence</span><span>${pct}%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill ${lv}" style="width:${pct}%"></div></div>
+        </div>
+        ${spamHtml}
+        <h2>Sender Reputation Analysis</h2>
+        ${senderHtml}
+        <h2>Detected suspicious keywords</h2>
+        ${keywordHtml}
+        <h2>Suspicious URLs <span class="sub">Not clickable</span></h2>
+        ${urlHtml}
+        <h2>Threat explanation</h2>
+        ${reasons.map(r => `<div class="card" style="padding:12px 14px;">${esc(r)}</div>`).join('')}
+        <div class="rec-card ${lv}" role="region" aria-label="Safety recommendations">
+          <div class="rec-title">${recMeta.icon} ${esc(recMeta.title)}</div>
+          <ul class="rec-list">${tipsHtml}</ul>
+        </div>
+        <div class="notice" style="text-align:center;font-weight:600;">
+          ${esc(data.disclaimer || 'Guidance only, not a guarantee.')} Always double-check unexpected requests.
+        </div>
+        ${data.id ? `<a class="btn-outline" href="/export/pdf/${encodeURIComponent(data.id)}" download="mailguard_report_${encodeURIComponent(data.id)}.pdf" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:4px;">&#x1F4C4; Download PDF Report</a>` : ''}`;
+      switchTab('result');
+    }
+
+    async function checkHealth() {
+      const el = document.getElementById('healthStatus');
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        el.innerHTML = data.model_loaded
+          ? '<span class="status-dot"></span>Server online — ML model loaded and ready.'
+          : '<span class="status-dot" style="background:var(--susp)"></span>Server online — ML model not loaded yet.';
+      } catch {
+        el.innerHTML = '<span class="status-dot" style="background:var(--high)"></span>Server unreachable.';
+      }
+    }
+
+    // Standalone URL Security Scanner logic
+    const URL_SAMPLES = {
+      safe: 'https://portal.example.edu/notices',
+      suspicious: 'http://account-verify.example.xyz/login//go',
+      phishing: 'http://192.0.2.10/verify',
+    };
+    const standaloneUrlInput = document.getElementById('standaloneUrlInput');
+    const urlCnt = document.getElementById('urlCnt');
+    const urlFieldError = document.getElementById('urlFieldError');
+    const urlScanError = document.getElementById('urlScanError');
+    const urlScanErrorText = document.getElementById('urlScanErrorText');
+    const clearUrlBtn = document.getElementById('clearUrlBtn');
+    const scanUrlSubmitBtn = document.getElementById('scanUrlSubmitBtn');
+    const urlScanResult = document.getElementById('urlScanResult');
+
+    function syncUrlScanner() {
+      urlCnt.textContent = `${standaloneUrlInput.value.length.toLocaleString()} / 2,048`;
+      clearUrlBtn.disabled = !standaloneUrlInput.value;
+    }
+
+    standaloneUrlInput.addEventListener('input', () => {
+      urlFieldError.textContent = '';
+      standaloneUrlInput.classList.remove('invalid');
+      urlScanError.style.display = 'none';
+      syncUrlScanner();
+    });
+
+    function loadUrlSample(kind) {
+      standaloneUrlInput.value = URL_SAMPLES[kind] || '';
+      urlFieldError.textContent = '';
+      standaloneUrlInput.classList.remove('invalid');
+      urlScanError.style.display = 'none';
+      syncUrlScanner();
+    }
+
+    clearUrlBtn.addEventListener('click', () => {
+      standaloneUrlInput.value = '';
+      urlFieldError.textContent = '';
+      standaloneUrlInput.classList.remove('invalid');
+      urlScanError.style.display = 'none';
+      urlScanResult.innerHTML = '';
+      syncUrlScanner();
+      standaloneUrlInput.focus();
+    });
+
+    scanUrlSubmitBtn.addEventListener('click', async () => {
+      const raw = standaloneUrlInput.value.trim();
+      urlFieldError.textContent = '';
+      standaloneUrlInput.classList.remove('invalid');
+      urlScanError.style.display = 'none';
+
+      if (!raw || raw.includes(' ') || !raw.includes('.')) {
+        urlFieldError.textContent = 'Enter a valid website URL (for example, https://example.com).';
+        standaloneUrlInput.classList.add('invalid');
+        standaloneUrlInput.focus();
+        return;
+      }
+
+      scanUrlSubmitBtn.disabled = true;
+      scanUrlSubmitBtn.textContent = 'Scanning URL...';
+      try {
+        const res = await fetch('/scan-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: raw }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          urlScanErrorText.textContent = data?.error?.message || 'Could not scan URL.';
+          urlScanError.style.display = 'flex';
+          return;
+        }
+        const lv = data.risk_level || 'low';
+        const score = Number(data.threat_score) || 0;
+        const label = data.prediction === 'phishing'
+          ? 'Phishing'
+          : (data.prediction === 'spam' ? 'Suspicious' : 'Safe');
+        const flags = (data.flags || []).map(f => {
+          const cls = STRONG_FLAGS.has(f) ? 'strong' : 'weak';
+          return `<span class="flag-pill ${cls}">${esc(FLAG_LABELS[f] || f)}</span>`;
+        }).join('');
+        const reasons = (data.reasons || []).map(r => `<li>${esc(r)}</li>`).join('');
+        const httpsPill = data.uses_https
+          ? '<span class="badge low">&#x1F512; HTTPS (Encrypted)</span>'
+          : '<span class="badge suspicious">&#x26A0; Not HTTPS</span>';
+        const breakdownHtml = Array.isArray(data.score_breakdown) && data.score_breakdown.length
+          ? `<div style="margin:10px 0;">
+              <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Risk score breakdown (heuristic points — separate from ML confidence):</div>
+              ${data.score_breakdown.map(b => `<div class="history-meta">• <strong>+${b.points}</strong> — ${esc(b.reason)}</div>`).join('')}
+            </div>`
+          : '';
+        const recItems = (Array.isArray(data.recommendations) && data.recommendations.length
+          ? data.recommendations
+          : [data.recommended_action]
+        ).map(t => `<li>${esc(t)}</li>`).join('');
+
+        urlScanResult.innerHTML = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+              ${badgeHtml(lv, true)}
+              <strong style="font-size:18px;">${esc(label)}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Heuristic risk score</span><span>${score}%</span>
+            </div>
+            <div class="meter-track" style="margin-bottom:12px;">
+              <div class="meter-fill ${lv}" style="width:${score}%"></div>
+            </div>
+            <div class="url-box">${esc(data.url)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+              ${httpsPill}
+              ${flags}
+            </div>
+            ${data.https_note ? `<div class="history-meta" style="margin-bottom:8px;">${esc(data.https_note)}</div>` : ''}
+            ${breakdownHtml}
+            <div class="rec-card ${lv}" style="margin-bottom:10px;">
+              <div class="rec-title">${RISK_ICON[lv]} Safety Recommendations</div>
+              <ul class="rec-list">${recItems}</ul>
+            </div>
+            <div class="history-meta">&#x1F6C8; ${esc(data.disclaimer)} Saved to Scan History.</div>
+            ${data.id ? `<a class="btn-outline" href="/export/pdf/${encodeURIComponent(data.id)}" download="mailguard_report_${encodeURIComponent(data.id)}.pdf" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:12px;">&#x1F4C4; Download PDF Report</a>` : ''}
+          </div>`;
+        loadHome();
+      } catch {
+        urlScanErrorText.textContent = 'Could not reach the Flask server.';
+        urlScanError.style.display = 'flex';
+      } finally {
+        scanUrlSubmitBtn.disabled = false;
+        scanUrlSubmitBtn.innerHTML = '&#x1F517; Scan URL';
+      }
+    });
+
+    // Real-time monitoring status + continuous 1s server-synced uptime + SSE stream
+    const liveEvents = [];
+    let serverStartedAtMs = null;
+    let serverClockOffsetMs = 0;
+    let backendHealthy = false;
+    let lastHealthText = 'Checking backend...';
+
+    function formatUptime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      if (h > 0) return `${h}h ${pad(m)}m ${pad(r)}s`;
+      if (m > 0) return `${m}m ${pad(r)}s`;
+      return `${r}s`;
+    }
+
+    function setHealthIndicator(state, text) {
+      const dot = document.getElementById('liveDot');
+      const lbl = document.getElementById('liveConnLbl');
+      backendHealthy = state === 'ok';
+      lastHealthText = text;
+      if (dot) {
+        dot.classList.remove('offline');
+        dot.style.background = '';
+        dot.style.boxShadow = '';
+        if (state === 'ok') {
+          // Green: actual backend + DB + ML model healthy
+        } else if (state === 'degraded') {
+          dot.classList.add('offline');
+        } else {
+          dot.style.background = '#EF4444';
+          dot.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.25)';
+        }
+      }
+      if (lbl) lbl.textContent = text;
+    }
+
+    function tickUptime() {
+      const el = document.getElementById('liveUptimeLbl');
+      if (!el || serverStartedAtMs === null || !backendHealthy) return;
+      const syncedNowMs = Date.now() - serverClockOffsetMs;
+      const elapsedSec = Math.max(0, (syncedNowMs - serverStartedAtMs) / 1000);
+      el.textContent = `Uptime: ${formatUptime(elapsedSec)}`;
+    }
+
+    async function loadMonitorStatus() {
+      try {
+        const res = await fetch('/monitor/status', { cache: 'no-store' });
+        if (!res.ok) {
+          setHealthIndicator('offline', `Server Error (HTTP ${res.status})`);
+          document.getElementById('liveDbLbl').textContent = 'DB: Unknown';
+          return;
+        }
+        const m = await res.json();
+        if (typeof m.started_at === 'number') {
+          serverStartedAtMs = m.started_at * 1000;
+          if (typeof m.server_time === 'number') {
+            serverClockOffsetMs = Date.now() - (m.server_time * 1000);
+          }
+        } else if (typeof m.uptime_seconds === 'number') {
+          serverStartedAtMs = Date.now() - (m.uptime_seconds * 1000);
+          serverClockOffsetMs = 0;
+        }
+
+        if (m.status === 'ok' && m.database_ok && m.model_loaded) {
+          setHealthIndicator('ok', 'Live Monitoring Active');
+        } else {
+          const issue = !m.database_ok ? 'DB Issue' : (!m.model_loaded ? 'Model Missing' : 'Degraded');
+          setHealthIndicator('degraded', `Degraded (${issue})`);
+        }
+        tickUptime();
+        document.getElementById('liveRateLbl').textContent = `Last 1h: ${m.scans_last_hour ?? 0} scans`;
+        document.getElementById('liveDbLbl').textContent = m.database_ok ? 'DB: OK' : 'DB: Error';
+      } catch {
+        setHealthIndicator('offline', 'Server Offline');
+        document.getElementById('liveDbLbl').textContent = 'DB: Unreachable';
+      }
+    }
+
+    function renderLiveFeed() {
+      const el = document.getElementById('liveFeedList');
+      if (!el) return;
+      if (!liveEvents.length) {
+        el.innerHTML = '<p class="muted" style="font-size:13px;">Waiting for new live scan events...</p>';
+        return;
+      }
+      el.innerHTML = liveEvents.slice(0, 8).map(ev => {
+        if (ev.event === 'history_cleared') {
+          return `<div class="feed-item"><span>&#x1F5D1; History cleared (${esc(ev.data?.deleted ?? 0)} records)</span><span class="history-meta">${fmtDate(ev.timestamp)}</span></div>`;
+        }
+        const d = ev.data || {};
+        const tag = d.scan_type === 'url' ? '&#x1F517; URL' : '&#x2709; Email';
+        return `<div class="feed-item">
+          <div style="min-width:0;flex:1;">
+            <strong>${tag}</strong> · ${esc(d.subject || '(No subject)')}
+            <span class="history-meta">(${esc(d.threat_score ?? 0)}%)</span>
+          </div>
+          ${badgeHtml(d.risk_level || 'low')}
+        </div>`;
+      }).join('');
+    }
+
+    function connectLiveStream() {
+      if (!window.EventSource) return;
+      try {
+        const es = new EventSource('/stream');
+        es.onopen = () => {
+          loadMonitorStatus();
+        };
+        es.onmessage = event => {
+          try {
+            const payload = JSON.parse(event.data);
+            liveEvents.unshift(payload);
+            renderLiveFeed();
+            loadHome();
+            loadMonitorStatus();
+          } catch { /* ignore heartbeat comments */ }
+        };
+        es.onerror = () => {
+          // Verify actual backend health via /monitor/status instead of guessing
+          loadMonitorStatus();
+        };
+      } catch {
+        loadMonitorStatus();
+      }
+    }
+
+    loadHome();
+    loadMonitorStatus();
+    setInterval(tickUptime, 1000);
+    setInterval(loadMonitorStatus, 10000);
+    connectLiveStream();
+  </script>
+</body>
+</html>

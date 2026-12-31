@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mailguard-ai
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: MAILGUARD_RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: MAILGUARD_ADMIN_TOKEN
+        generateValue: true
+      - key: MAILGUARD_CORS_ORIGINS
+        value: "*"

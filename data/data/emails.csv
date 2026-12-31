@@ -1,0 +1,601 @@
+id,subject,body,label
+1,Exclusive fitness kit deal just for you,Hurry Meena! Cheapest fitness kit of the season. Extra 50% cashback until Thursday. Reply YES to subscribe.,spam
+2,"Earn money from home, Rahul",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4643,spam
+3,Notes from the library book,"Dear Meena, I have attached the notes from the library book. Let me know by Thursday if anything is missing. Regards, Priya",safe
+4,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.118/verify or your account will be closed.",phishing
+5,"Earn money from home, Priya",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7765,spam
+6,Notes from the internship report,"Dear Arun, I have attached the notes from the internship report. Let me know by Thursday if anything is missing. Regards, Anitha",safe
+7,Schedule update: library book,"Meena, the library book has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+8,Exclusive holiday package deal just for you,Hurry Anitha! Cheapest holiday package of the season. Extra 40% cashback until Wednesday. Reply YES to subscribe.,spam
+9,SampleBank security alert for Meena,Your SampleBank access expires Monday. Confirm your login details immediately: http://samplebank-secure-login.example.test/5453,phishing
+10,"Congratulations Meena, you won a laptop",You are our lucky winner! Claim your FREE laptop before Friday. Visit http://win.example.net/1862 now!!!,spam
+11,Exclusive smartphone deal just for you,Hurry Anitha! Cheapest smartphone of the season. Extra 30% cashback until Wednesday. Reply YES to subscribe.,spam
+12,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-mockcloud.invalid/4272 or services will stop.,phishing
+13,"Earn money from home, Divya",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4300,spam
+14,MockCloud security alert for Anitha,Your MockCloud access expires Friday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/7347,phishing
+15,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-mockcloud.invalid/7637 or services will stop.,phishing
+16,Notes from the seminar,"Dear Suresh, I have attached the notes from the seminar. Let me know by Friday if anything is missing. Regards, Anitha",safe
+17,Schedule update: lab record,"Vijay, the lab record has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+18,"Earn money from home, Vijay",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4791,spam
+19,"Earn money from home, Vijay",Work only 9 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/6362,spam
+20,Schedule update: team meeting,"Anitha, the team meeting has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Vijay",safe
+21,Reminder: project review on Thursday,"Hi Lakshmi, this is a reminder about the project review on Thursday at 10 AM. Please bring your notes. Thanks, Suresh",safe
+22,Exclusive online course deal just for you,Hurry Vijay! Cheapest online course of the season. Extra 50% cashback until Thursday. Reply YES to subscribe.,spam
+23,"Earn money from home, Vijay",Work only 10 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4365,spam
+24,Schedule update: workshop,"Karthik, the workshop has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+25,Payment failed on SampleBank,"Vijay, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.42/pay to avoid suspension.",phishing
+26,Reminder: lab record on Thursday,"Hi Priya, this is a reminder about the lab record on Thursday at 3 AM. Please bring your notes. Thanks, Divya",safe
+27,Question about the library book,"Hello Anitha, can we discuss the library book after class on Tuesday? I will be free after 5. Meena",safe
+28,"Congratulations Karthik, you won a online course",You are our lucky winner! Claim your FREE online course before Thursday. Visit http://win.example.net/1172 now!!!,spam
+29,"Congratulations Suresh, you won a fitness kit",You are our lucky winner! Claim your FREE fitness kit before Tuesday. Visit http://win.example.net/5876 now!!!,spam
+30,smartphone at 40% off today!,"Dear customer, buy our smartphone at 40% discount. Limited stock. Order now at http://deals.example.com/4435 Unsubscribe anytime.",spam
+31,Reminder: workshop on Thursday,"Hi Priya, this is a reminder about the workshop on Thursday at 7 AM. Please bring your notes. Thanks, Meena",safe
+32,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Wednesday at http://update-samplebank.invalid/5222 or services will stop.,phishing
+33,"Congratulations Anitha, you won a smartphone",You are our lucky winner! Claim your FREE smartphone before Wednesday. Visit http://win.example.net/6890 now!!!,spam
+34,Exclusive gift voucher deal just for you,Hurry Suresh! Cheapest gift voucher of the season. Extra 70% cashback until Monday. Reply YES to subscribe.,spam
+35,Reminder: seminar on Monday,"Hi Arun, this is a reminder about the seminar on Monday at 2 AM. Please bring your notes. Thanks, Meena",safe
+36,Reminder: sports day on Thursday,"Hi Arun, this is a reminder about the sports day on Thursday at 2 AM. Please bring your notes. Thanks, Karthik",safe
+37,MockCloud security alert for Rahul,Your MockCloud access expires Thursday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/5638,phishing
+38,Schedule update: exam timetable,"Lakshmi, the exam timetable has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Vijay",safe
+39,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/1352 or services will stop.,phishing
+40,Payment failed on TestMail,"Anitha, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.229/pay to avoid suspension.",phishing
+41,Exclusive smartwatch deal just for you,Hurry Karthik! Cheapest smartwatch of the season. Extra 70% cashback until Monday. Reply YES to subscribe.,spam
+42,MockCloud security alert for Suresh,Your MockCloud access expires Thursday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/7196,phishing
+43,Reminder: workshop on Tuesday,"Hi Priya, this is a reminder about the workshop on Tuesday at 11 AM. Please bring your notes. Thanks, Anitha",safe
+44,Reminder: lab record on Monday,"Hi Rahul, this is a reminder about the lab record on Monday at 9 AM. Please bring your notes. Thanks, Anitha",safe
+45,Question about the workshop,"Hello Rahul, can we discuss the workshop after class on Thursday? I will be free after 9. Divya",safe
+46,"Earn money from home, Arun",Work only 4 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/6095,spam
+47,smartwatch at 70% off today!,"Dear customer, buy our smartwatch at 70% discount. Limited stock. Order now at http://deals.example.com/8710 Unsubscribe anytime.",spam
+48,loan offer at 50% off today!,"Dear customer, buy our loan offer at 50% discount. Limited stock. Order now at http://deals.example.com/5592 Unsubscribe anytime.",spam
+49,Payment failed on TestMail,"Meena, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.55/pay to avoid suspension.",phishing
+50,"Congratulations Divya, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Wednesday. Visit http://win.example.net/2514 now!!!,spam
+51,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-samplebank.invalid/2759 or services will stop.,phishing
+52,Payment failed on MockCloud,"Suresh, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.25/pay to avoid suspension.",phishing
+53,Schedule update: exam timetable,"Arun, the exam timetable has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+54,Payment failed on ExampleShop,"Anitha, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.144/pay to avoid suspension.",phishing
+55,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/6143 or services will stop.,phishing
+56,Notes from the lab record,"Dear Karthik, I have attached the notes from the lab record. Let me know by Thursday if anything is missing. Regards, Lakshmi",safe
+57,gift voucher at 70% off today!,"Dear customer, buy our gift voucher at 70% discount. Limited stock. Order now at http://deals.example.com/6224 Unsubscribe anytime.",spam
+58,Exclusive smartphone deal just for you,Hurry Rahul! Cheapest smartphone of the season. Extra 40% cashback until Tuesday. Reply YES to subscribe.,spam
+59,Question about the workshop,"Hello Priya, can we discuss the workshop after class on Wednesday? I will be free after 8. Karthik",safe
+60,"Congratulations Meena, you won a online course",You are our lucky winner! Claim your FREE online course before Monday. Visit http://win.example.net/7875 now!!!,spam
+61,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.82/verify or your account will be closed.",phishing
+62,Notes from the library book,"Dear Rahul, I have attached the notes from the library book. Let me know by Tuesday if anything is missing. Regards, Divya",safe
+63,Reminder: exam timetable on Monday,"Hi Vijay, this is a reminder about the exam timetable on Monday at 5 AM. Please bring your notes. Thanks, Divya",safe
+64,Question about the library book,"Hello Vijay, can we discuss the library book after class on Friday? I will be free after 8. Lakshmi",safe
+65,Reminder: seminar on Friday,"Hi Anitha, this is a reminder about the seminar on Friday at 7 AM. Please bring your notes. Thanks, Suresh",safe
+66,"Congratulations Rahul, you won a fitness kit",You are our lucky winner! Claim your FREE fitness kit before Wednesday. Visit http://win.example.net/9401 now!!!,spam
+67,Reminder: project review on Wednesday,"Hi Meena, this is a reminder about the project review on Wednesday at 10 AM. Please bring your notes. Thanks, Karthik",safe
+68,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 9 hours at http://192.0.2.203/verify or your account will be closed.",phishing
+69,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-samplebank.invalid/6175 or services will stop.,phishing
+70,smartphone at 50% off today!,"Dear customer, buy our smartphone at 50% discount. Limited stock. Order now at http://deals.example.com/9561 Unsubscribe anytime.",spam
+71,Question about the seminar,"Hello Meena, can we discuss the seminar after class on Monday? I will be free after 4. Karthik",safe
+72,Payment failed on ExampleShop,"Arun, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.52/pay to avoid suspension.",phishing
+73,Notes from the team meeting,"Dear Suresh, I have attached the notes from the team meeting. Let me know by Monday if anything is missing. Regards, Vijay",safe
+74,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 9 hours at http://192.0.2.168/verify or your account will be closed.",phishing
+75,Reminder: lab record on Thursday,"Hi Karthik, this is a reminder about the lab record on Thursday at 10 AM. Please bring your notes. Thanks, Vijay",safe
+76,laptop at 20% off today!,"Dear customer, buy our laptop at 20% discount. Limited stock. Order now at http://deals.example.com/4390 Unsubscribe anytime.",spam
+77,Exclusive holiday package deal just for you,Hurry Rahul! Cheapest holiday package of the season. Extra 70% cashback until Thursday. Reply YES to subscribe.,spam
+78,Notes from the sports day,"Dear Divya, I have attached the notes from the sports day. Let me know by Friday if anything is missing. Regards, Rahul",safe
+79,smartwatch at 70% off today!,"Dear customer, buy our smartwatch at 70% discount. Limited stock. Order now at http://deals.example.com/6608 Unsubscribe anytime.",spam
+80,Reminder: hostel fee receipt on Thursday,"Hi Arun, this is a reminder about the hostel fee receipt on Thursday at 10 AM. Please bring your notes. Thanks, Divya",safe
+81,Exclusive laptop deal just for you,Hurry Rahul! Cheapest laptop of the season. Extra 20% cashback until Wednesday. Reply YES to subscribe.,spam
+82,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.101/verify or your account will be closed.",phishing
+83,Payment failed on SampleBank,"Divya, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.189/pay to avoid suspension.",phishing
+84,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 6 hours at http://192.0.2.128/verify or your account will be closed.",phishing
+85,Exclusive fitness kit deal just for you,Hurry Arun! Cheapest fitness kit of the season. Extra 40% cashback until Friday. Reply YES to subscribe.,spam
+86,Question about the seminar,"Hello Anitha, can we discuss the seminar after class on Wednesday? I will be free after 10. Arun",safe
+87,Reminder: lab record on Friday,"Hi Anitha, this is a reminder about the lab record on Friday at 2 AM. Please bring your notes. Thanks, Lakshmi",safe
+88,online course at 50% off today!,"Dear customer, buy our online course at 50% discount. Limited stock. Order now at http://deals.example.com/2350 Unsubscribe anytime.",spam
+89,Reminder: sports day on Friday,"Hi Rahul, this is a reminder about the sports day on Friday at 6 AM. Please bring your notes. Thanks, Karthik",safe
+90,fitness kit at 30% off today!,"Dear customer, buy our fitness kit at 30% discount. Limited stock. Order now at http://deals.example.com/7092 Unsubscribe anytime.",spam
+91,Exclusive smartwatch deal just for you,Hurry Lakshmi! Cheapest smartwatch of the season. Extra 20% cashback until Wednesday. Reply YES to subscribe.,spam
+92,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 9 hours at http://192.0.2.92/verify or your account will be closed.",phishing
+93,Schedule update: workshop,"Meena, the workshop has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Anitha",safe
+94,Notes from the lab record,"Dear Arun, I have attached the notes from the lab record. Let me know by Monday if anything is missing. Regards, Lakshmi",safe
+95,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-exampleshop.invalid/4120 or services will stop.,phishing
+96,Question about the sports day,"Hello Rahul, can we discuss the sports day after class on Tuesday? I will be free after 11. Priya",safe
+97,Payment failed on ExampleShop,"Priya, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.131/pay to avoid suspension.",phishing
+98,"Congratulations Lakshmi, you won a gift voucher",You are our lucky winner! Claim your FREE gift voucher before Monday. Visit http://win.example.net/1860 now!!!,spam
+99,laptop at 40% off today!,"Dear customer, buy our laptop at 40% discount. Limited stock. Order now at http://deals.example.com/5944 Unsubscribe anytime.",spam
+100,DemoPay security alert for Suresh,Your DemoPay access expires Thursday. Confirm your login details immediately: http://demopay-secure-login.example.test/9029,phishing
+101,Schedule update: hostel fee receipt,"Priya, the hostel fee receipt has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+102,Question about the sports day,"Hello Suresh, can we discuss the sports day after class on Thursday? I will be free after 9. Karthik",safe
+103,Notes from the sports day,"Dear Rahul, I have attached the notes from the sports day. Let me know by Friday if anything is missing. Regards, Vijay",safe
+104,ExampleShop security alert for Priya,Your ExampleShop access expires Tuesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/1206,phishing
+105,Question about the sports day,"Hello Vijay, can we discuss the sports day after class on Friday? I will be free after 9. Suresh",safe
+106,holiday package at 20% off today!,"Dear customer, buy our holiday package at 20% discount. Limited stock. Order now at http://deals.example.com/7718 Unsubscribe anytime.",spam
+107,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-demopay.invalid/4946 or services will stop.,phishing
+108,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/3832 or services will stop.,phishing
+109,online course at 50% off today!,"Dear customer, buy our online course at 50% discount. Limited stock. Order now at http://deals.example.com/9683 Unsubscribe anytime.",spam
+110,TestMail security alert for Arun,Your TestMail access expires Friday. Confirm your login details immediately: http://testmail-secure-login.example.test/1618,phishing
+111,Schedule update: team meeting,"Divya, the team meeting has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+112,Notes from the seminar,"Dear Lakshmi, I have attached the notes from the seminar. Let me know by Tuesday if anything is missing. Regards, Karthik",safe
+113,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-exampleshop.invalid/5809 or services will stop.,phishing
+114,Notes from the lab record,"Dear Arun, I have attached the notes from the lab record. Let me know by Tuesday if anything is missing. Regards, Lakshmi",safe
+115,Notes from the hostel fee receipt,"Dear Meena, I have attached the notes from the hostel fee receipt. Let me know by Monday if anything is missing. Regards, Karthik",safe
+116,"Earn money from home, Vijay",Work only 5 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/5055,spam
+117,"Earn money from home, Arun",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/2640,spam
+118,"Congratulations Anitha, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Tuesday. Visit http://win.example.net/9882 now!!!,spam
+119,"Earn money from home, Karthik",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8212,spam
+120,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 5 hours at http://192.0.2.201/verify or your account will be closed.",phishing
+121,holiday package at 40% off today!,"Dear customer, buy our holiday package at 40% discount. Limited stock. Order now at http://deals.example.com/1613 Unsubscribe anytime.",spam
+122,Notes from the sports day,"Dear Meena, I have attached the notes from the sports day. Let me know by Thursday if anything is missing. Regards, Suresh",safe
+123,Schedule update: sports day,"Arun, the sports day has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+124,Question about the team meeting,"Hello Vijay, can we discuss the team meeting after class on Wednesday? I will be free after 4. Divya",safe
+125,Payment failed on DemoPay,"Suresh, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.100/pay to avoid suspension.",phishing
+126,Notes from the project review,"Dear Divya, I have attached the notes from the project review. Let me know by Wednesday if anything is missing. Regards, Rahul",safe
+127,Exclusive holiday package deal just for you,Hurry Meena! Cheapest holiday package of the season. Extra 70% cashback until Monday. Reply YES to subscribe.,spam
+128,ExampleShop security alert for Meena,Your ExampleShop access expires Wednesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/4982,phishing
+129,Payment failed on DemoPay,"Rahul, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.171/pay to avoid suspension.",phishing
+130,"Earn money from home, Divya",Work only 8 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/5961,spam
+131,Exclusive fitness kit deal just for you,Hurry Vijay! Cheapest fitness kit of the season. Extra 20% cashback until Tuesday. Reply YES to subscribe.,spam
+132,Question about the team meeting,"Hello Meena, can we discuss the team meeting after class on Tuesday? I will be free after 4. Rahul",safe
+133,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-exampleshop.invalid/2263 or services will stop.,phishing
+134,Question about the project review,"Hello Anitha, can we discuss the project review after class on Monday? I will be free after 6. Lakshmi",safe
+135,Schedule update: hostel fee receipt,"Karthik, the hostel fee receipt has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+136,Question about the lab record,"Hello Vijay, can we discuss the lab record after class on Monday? I will be free after 4. Arun",safe
+137,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 2 hours at http://192.0.2.121/verify or your account will be closed.",phishing
+138,DemoPay security alert for Arun,Your DemoPay access expires Friday. Confirm your login details immediately: http://demopay-secure-login.example.test/6866,phishing
+139,Schedule update: lab record,"Karthik, the lab record has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+140,DemoPay security alert for Anitha,Your DemoPay access expires Friday. Confirm your login details immediately: http://demopay-secure-login.example.test/3193,phishing
+141,Payment failed on MockCloud,"Anitha, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.115/pay to avoid suspension.",phishing
+142,Exclusive fitness kit deal just for you,Hurry Divya! Cheapest fitness kit of the season. Extra 20% cashback until Monday. Reply YES to subscribe.,spam
+143,Payment failed on ExampleShop,"Vijay, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.233/pay to avoid suspension.",phishing
+144,Exclusive online course deal just for you,Hurry Suresh! Cheapest online course of the season. Extra 20% cashback until Friday. Reply YES to subscribe.,spam
+145,"Congratulations Priya, you won a laptop",You are our lucky winner! Claim your FREE laptop before Thursday. Visit http://win.example.net/2262 now!!!,spam
+146,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 2 hours at http://192.0.2.73/verify or your account will be closed.",phishing
+147,Notes from the team meeting,"Dear Vijay, I have attached the notes from the team meeting. Let me know by Thursday if anything is missing. Regards, Karthik",safe
+148,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 5 hours at http://192.0.2.34/verify or your account will be closed.",phishing
+149,fitness kit at 30% off today!,"Dear customer, buy our fitness kit at 30% discount. Limited stock. Order now at http://deals.example.com/3456 Unsubscribe anytime.",spam
+150,Notes from the internship report,"Dear Vijay, I have attached the notes from the internship report. Let me know by Friday if anything is missing. Regards, Priya",safe
+151,Notes from the library book,"Dear Priya, I have attached the notes from the library book. Let me know by Thursday if anything is missing. Regards, Arun",safe
+152,gift voucher at 30% off today!,"Dear customer, buy our gift voucher at 30% discount. Limited stock. Order now at http://deals.example.com/2341 Unsubscribe anytime.",spam
+153,Schedule update: hostel fee receipt,"Arun, the hostel fee receipt has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Karthik",safe
+154,Reminder: hostel fee receipt on Tuesday,"Hi Divya, this is a reminder about the hostel fee receipt on Tuesday at 3 AM. Please bring your notes. Thanks, Suresh",safe
+155,"Earn money from home, Lakshmi",Work only 5 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/9462,spam
+156,Reminder: lab record on Thursday,"Hi Karthik, this is a reminder about the lab record on Thursday at 9 AM. Please bring your notes. Thanks, Anitha",safe
+157,Payment failed on MockCloud,"Arun, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.50/pay to avoid suspension.",phishing
+158,Payment failed on ExampleShop,"Divya, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.2/pay to avoid suspension.",phishing
+159,"Congratulations Divya, you won a laptop",You are our lucky winner! Claim your FREE laptop before Thursday. Visit http://win.example.net/1987 now!!!,spam
+160,"Congratulations Anitha, you won a laptop",You are our lucky winner! Claim your FREE laptop before Friday. Visit http://win.example.net/9898 now!!!,spam
+161,"Earn money from home, Divya",Work only 4 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1719,spam
+162,smartphone at 20% off today!,"Dear customer, buy our smartphone at 20% discount. Limited stock. Order now at http://deals.example.com/9673 Unsubscribe anytime.",spam
+163,"Earn money from home, Arun",Work only 5 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3623,spam
+164,"Earn money from home, Vijay",Work only 8 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8750,spam
+165,"Congratulations Lakshmi, you won a online course",You are our lucky winner! Claim your FREE online course before Friday. Visit http://win.example.net/4968 now!!!,spam
+166,smartphone at 40% off today!,"Dear customer, buy our smartphone at 40% discount. Limited stock. Order now at http://deals.example.com/8585 Unsubscribe anytime.",spam
+167,TestMail security alert for Lakshmi,Your TestMail access expires Thursday. Confirm your login details immediately: http://testmail-secure-login.example.test/3048,phishing
+168,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.191/verify or your account will be closed.",phishing
+169,Reminder: exam timetable on Tuesday,"Hi Anitha, this is a reminder about the exam timetable on Tuesday at 9 AM. Please bring your notes. Thanks, Rahul",safe
+170,Notes from the team meeting,"Dear Rahul, I have attached the notes from the team meeting. Let me know by Friday if anything is missing. Regards, Divya",safe
+171,Exclusive holiday package deal just for you,Hurry Meena! Cheapest holiday package of the season. Extra 40% cashback until Monday. Reply YES to subscribe.,spam
+172,Urgent: your SampleBank account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.219/verify or your account will be closed.",phishing
+173,online course at 50% off today!,"Dear customer, buy our online course at 50% discount. Limited stock. Order now at http://deals.example.com/3258 Unsubscribe anytime.",spam
+174,Schedule update: seminar,"Anitha, the seminar has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+175,Reminder: seminar on Tuesday,"Hi Rahul, this is a reminder about the seminar on Tuesday at 4 AM. Please bring your notes. Thanks, Karthik",safe
+176,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.88/verify or your account will be closed.",phishing
+177,Payment failed on MockCloud,"Divya, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.130/pay to avoid suspension.",phishing
+178,"Congratulations Vijay, you won a laptop",You are our lucky winner! Claim your FREE laptop before Monday. Visit http://win.example.net/4329 now!!!,spam
+179,Notes from the hostel fee receipt,"Dear Rahul, I have attached the notes from the hostel fee receipt. Let me know by Tuesday if anything is missing. Regards, Karthik",safe
+180,DemoPay security alert for Anitha,Your DemoPay access expires Monday. Confirm your login details immediately: http://demopay-secure-login.example.test/9095,phishing
+181,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-exampleshop.invalid/5454 or services will stop.,phishing
+182,"Congratulations Rahul, you won a holiday package",You are our lucky winner! Claim your FREE holiday package before Friday. Visit http://win.example.net/5732 now!!!,spam
+183,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 5 hours at http://192.0.2.53/verify or your account will be closed.",phishing
+184,"Earn money from home, Meena",Work only 9 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7506,spam
+185,Notes from the seminar,"Dear Karthik, I have attached the notes from the seminar. Let me know by Thursday if anything is missing. Regards, Divya",safe
+186,"Earn money from home, Lakshmi",Work only 3 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7291,spam
+187,ExampleShop security alert for Rahul,Your ExampleShop access expires Friday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/5993,phishing
+188,Question about the lab record,"Hello Divya, can we discuss the lab record after class on Wednesday? I will be free after 8. Vijay",safe
+189,"Earn money from home, Lakshmi",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/6511,spam
+190,"Congratulations Vijay, you won a holiday package",You are our lucky winner! Claim your FREE holiday package before Friday. Visit http://win.example.net/2578 now!!!,spam
+191,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.199/verify or your account will be closed.",phishing
+192,"Congratulations Vijay, you won a online course",You are our lucky winner! Claim your FREE online course before Wednesday. Visit http://win.example.net/2703 now!!!,spam
+193,Question about the project review,"Hello Divya, can we discuss the project review after class on Tuesday? I will be free after 8. Rahul",safe
+194,Payment failed on TestMail,"Anitha, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.157/pay to avoid suspension.",phishing
+195,Reminder: exam timetable on Monday,"Hi Suresh, this is a reminder about the exam timetable on Monday at 2 AM. Please bring your notes. Thanks, Anitha",safe
+196,Urgent: your SampleBank account is locked,"Dear user, unusual login detected. Verify your password within 9 hours at http://192.0.2.252/verify or your account will be closed.",phishing
+197,"Earn money from home, Priya",Work only 9 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7660,spam
+198,Exclusive laptop deal just for you,Hurry Anitha! Cheapest laptop of the season. Extra 50% cashback until Thursday. Reply YES to subscribe.,spam
+199,"Earn money from home, Divya",Work only 9 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1230,spam
+200,holiday package at 50% off today!,"Dear customer, buy our holiday package at 50% discount. Limited stock. Order now at http://deals.example.com/5521 Unsubscribe anytime.",spam
+201,Schedule update: exam timetable,"Priya, the exam timetable has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+202,Question about the sports day,"Hello Vijay, can we discuss the sports day after class on Tuesday? I will be free after 3. Meena",safe
+203,Question about the exam timetable,"Hello Meena, can we discuss the exam timetable after class on Friday? I will be free after 7. Priya",safe
+204,"Congratulations Meena, you won a laptop",You are our lucky winner! Claim your FREE laptop before Wednesday. Visit http://win.example.net/3230 now!!!,spam
+205,"Congratulations Anitha, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Tuesday. Visit http://win.example.net/5414 now!!!,spam
+206,smartwatch at 20% off today!,"Dear customer, buy our smartwatch at 20% discount. Limited stock. Order now at http://deals.example.com/3752 Unsubscribe anytime.",spam
+207,TestMail security alert for Arun,Your TestMail access expires Friday. Confirm your login details immediately: http://testmail-secure-login.example.test/9570,phishing
+208,"Earn money from home, Lakshmi",Work only 4 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4157,spam
+209,Reminder: lab record on Friday,"Hi Lakshmi, this is a reminder about the lab record on Friday at 5 AM. Please bring your notes. Thanks, Divya",safe
+210,"Earn money from home, Priya",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4246,spam
+211,Schedule update: sports day,"Lakshmi, the sports day has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Arun",safe
+212,"Congratulations Anitha, you won a holiday package",You are our lucky winner! Claim your FREE holiday package before Thursday. Visit http://win.example.net/1829 now!!!,spam
+213,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-demopay.invalid/4453 or services will stop.,phishing
+214,smartwatch at 50% off today!,"Dear customer, buy our smartwatch at 50% discount. Limited stock. Order now at http://deals.example.com/6362 Unsubscribe anytime.",spam
+215,Exclusive gift voucher deal just for you,Hurry Lakshmi! Cheapest gift voucher of the season. Extra 50% cashback until Wednesday. Reply YES to subscribe.,spam
+216,Question about the exam timetable,"Hello Vijay, can we discuss the exam timetable after class on Thursday? I will be free after 3. Divya",safe
+217,Reminder: workshop on Thursday,"Hi Meena, this is a reminder about the workshop on Thursday at 9 AM. Please bring your notes. Thanks, Vijay",safe
+218,TestMail security alert for Meena,Your TestMail access expires Friday. Confirm your login details immediately: http://testmail-secure-login.example.test/7343,phishing
+219,Payment failed on ExampleShop,"Rahul, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.188/pay to avoid suspension.",phishing
+220,SampleBank security alert for Priya,Your SampleBank access expires Wednesday. Confirm your login details immediately: http://samplebank-secure-login.example.test/5530,phishing
+221,fitness kit at 70% off today!,"Dear customer, buy our fitness kit at 70% discount. Limited stock. Order now at http://deals.example.com/5450 Unsubscribe anytime.",spam
+222,"Congratulations Lakshmi, you won a loan offer",You are our lucky winner! Claim your FREE loan offer before Tuesday. Visit http://win.example.net/8496 now!!!,spam
+223,fitness kit at 40% off today!,"Dear customer, buy our fitness kit at 40% discount. Limited stock. Order now at http://deals.example.com/6161 Unsubscribe anytime.",spam
+224,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-samplebank.invalid/4804 or services will stop.,phishing
+225,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-samplebank.invalid/3931 or services will stop.,phishing
+226,"Congratulations Vijay, you won a smartphone",You are our lucky winner! Claim your FREE smartphone before Friday. Visit http://win.example.net/9281 now!!!,spam
+227,"Earn money from home, Divya",Work only 6 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7502,spam
+228,"Congratulations Priya, you won a laptop",You are our lucky winner! Claim your FREE laptop before Tuesday. Visit http://win.example.net/2654 now!!!,spam
+229,"Earn money from home, Meena",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3236,spam
+230,Schedule update: project review,"Meena, the project review has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+231,"Congratulations Rahul, you won a online course",You are our lucky winner! Claim your FREE online course before Monday. Visit http://win.example.net/6799 now!!!,spam
+232,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.176/verify or your account will be closed.",phishing
+233,Reminder: team meeting on Wednesday,"Hi Karthik, this is a reminder about the team meeting on Wednesday at 9 AM. Please bring your notes. Thanks, Rahul",safe
+234,"Congratulations Meena, you won a gift voucher",You are our lucky winner! Claim your FREE gift voucher before Monday. Visit http://win.example.net/8790 now!!!,spam
+235,Question about the library book,"Hello Arun, can we discuss the library book after class on Friday? I will be free after 8. Meena",safe
+236,"Congratulations Lakshmi, you won a loan offer",You are our lucky winner! Claim your FREE loan offer before Tuesday. Visit http://win.example.net/3480 now!!!,spam
+237,"Congratulations Arun, you won a loan offer",You are our lucky winner! Claim your FREE loan offer before Tuesday. Visit http://win.example.net/6995 now!!!,spam
+238,online course at 70% off today!,"Dear customer, buy our online course at 70% discount. Limited stock. Order now at http://deals.example.com/1659 Unsubscribe anytime.",spam
+239,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-mockcloud.invalid/7099 or services will stop.,phishing
+240,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.211/verify or your account will be closed.",phishing
+241,Exclusive holiday package deal just for you,Hurry Rahul! Cheapest holiday package of the season. Extra 50% cashback until Tuesday. Reply YES to subscribe.,spam
+242,MockCloud security alert for Lakshmi,Your MockCloud access expires Wednesday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/5203,phishing
+243,Schedule update: library book,"Suresh, the library book has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+244,Notes from the team meeting,"Dear Vijay, I have attached the notes from the team meeting. Let me know by Friday if anything is missing. Regards, Meena",safe
+245,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Wednesday at http://update-mockcloud.invalid/1011 or services will stop.,phishing
+246,Reminder: project review on Tuesday,"Hi Arun, this is a reminder about the project review on Tuesday at 3 AM. Please bring your notes. Thanks, Priya",safe
+247,Reminder: lab record on Wednesday,"Hi Anitha, this is a reminder about the lab record on Wednesday at 10 AM. Please bring your notes. Thanks, Divya",safe
+248,ExampleShop security alert for Priya,Your ExampleShop access expires Wednesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/1955,phishing
+249,Payment failed on MockCloud,"Divya, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.199/pay to avoid suspension.",phishing
+250,Question about the team meeting,"Hello Priya, can we discuss the team meeting after class on Wednesday? I will be free after 4. Vijay",safe
+251,Exclusive online course deal just for you,Hurry Divya! Cheapest online course of the season. Extra 40% cashback until Wednesday. Reply YES to subscribe.,spam
+252,Payment failed on DemoPay,"Priya, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.46/pay to avoid suspension.",phishing
+253,"Congratulations Karthik, you won a holiday package",You are our lucky winner! Claim your FREE holiday package before Friday. Visit http://win.example.net/9446 now!!!,spam
+254,Notes from the library book,"Dear Divya, I have attached the notes from the library book. Let me know by Thursday if anything is missing. Regards, Suresh",safe
+255,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/8913 or services will stop.,phishing
+256,Payment failed on MockCloud,"Karthik, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.6/pay to avoid suspension.",phishing
+257,gift voucher at 20% off today!,"Dear customer, buy our gift voucher at 20% discount. Limited stock. Order now at http://deals.example.com/5272 Unsubscribe anytime.",spam
+258,Schedule update: team meeting,"Meena, the team meeting has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+259,loan offer at 70% off today!,"Dear customer, buy our loan offer at 70% discount. Limited stock. Order now at http://deals.example.com/2739 Unsubscribe anytime.",spam
+260,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-exampleshop.invalid/7052 or services will stop.,phishing
+261,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.208/verify or your account will be closed.",phishing
+262,Schedule update: workshop,"Suresh, the workshop has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+263,Reminder: team meeting on Friday,"Hi Priya, this is a reminder about the team meeting on Friday at 11 AM. Please bring your notes. Thanks, Vijay",safe
+264,Question about the hostel fee receipt,"Hello Anitha, can we discuss the hostel fee receipt after class on Friday? I will be free after 10. Karthik",safe
+265,Payment failed on SampleBank,"Priya, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.228/pay to avoid suspension.",phishing
+266,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 11 hours at http://192.0.2.247/verify or your account will be closed.",phishing
+267,TestMail security alert for Divya,Your TestMail access expires Tuesday. Confirm your login details immediately: http://testmail-secure-login.example.test/8105,phishing
+268,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-mockcloud.invalid/8807 or services will stop.,phishing
+269,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-mockcloud.invalid/7232 or services will stop.,phishing
+270,Exclusive fitness kit deal just for you,Hurry Anitha! Cheapest fitness kit of the season. Extra 70% cashback until Tuesday. Reply YES to subscribe.,spam
+271,"Earn money from home, Rahul",Work only 10 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8855,spam
+272,fitness kit at 30% off today!,"Dear customer, buy our fitness kit at 30% discount. Limited stock. Order now at http://deals.example.com/9808 Unsubscribe anytime.",spam
+273,DemoPay security alert for Vijay,Your DemoPay access expires Tuesday. Confirm your login details immediately: http://demopay-secure-login.example.test/1159,phishing
+274,DemoPay security alert for Lakshmi,Your DemoPay access expires Thursday. Confirm your login details immediately: http://demopay-secure-login.example.test/5445,phishing
+275,Notes from the library book,"Dear Lakshmi, I have attached the notes from the library book. Let me know by Tuesday if anything is missing. Regards, Arun",safe
+276,Notes from the seminar,"Dear Rahul, I have attached the notes from the seminar. Let me know by Friday if anything is missing. Regards, Vijay",safe
+277,Reminder: seminar on Wednesday,"Hi Karthik, this is a reminder about the seminar on Wednesday at 6 AM. Please bring your notes. Thanks, Anitha",safe
+278,Question about the exam timetable,"Hello Suresh, can we discuss the exam timetable after class on Wednesday? I will be free after 2. Lakshmi",safe
+279,TestMail security alert for Priya,Your TestMail access expires Wednesday. Confirm your login details immediately: http://testmail-secure-login.example.test/7201,phishing
+280,TestMail security alert for Suresh,Your TestMail access expires Wednesday. Confirm your login details immediately: http://testmail-secure-login.example.test/9067,phishing
+281,"Congratulations Anitha, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Wednesday. Visit http://win.example.net/4203 now!!!,spam
+282,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 2 hours at http://192.0.2.183/verify or your account will be closed.",phishing
+283,MockCloud security alert for Karthik,Your MockCloud access expires Wednesday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/9856,phishing
+284,Exclusive fitness kit deal just for you,Hurry Rahul! Cheapest fitness kit of the season. Extra 20% cashback until Tuesday. Reply YES to subscribe.,spam
+285,Schedule update: sports day,"Suresh, the sports day has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+286,TestMail security alert for Arun,Your TestMail access expires Monday. Confirm your login details immediately: http://testmail-secure-login.example.test/2154,phishing
+287,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-samplebank.invalid/6893 or services will stop.,phishing
+288,Reminder: team meeting on Monday,"Hi Anitha, this is a reminder about the team meeting on Monday at 6 AM. Please bring your notes. Thanks, Meena",safe
+289,"Congratulations Lakshmi, you won a online course",You are our lucky winner! Claim your FREE online course before Thursday. Visit http://win.example.net/1877 now!!!,spam
+290,TestMail security alert for Priya,Your TestMail access expires Thursday. Confirm your login details immediately: http://testmail-secure-login.example.test/1367,phishing
+291,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/9866 or services will stop.,phishing
+292,"Congratulations Lakshmi, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Wednesday. Visit http://win.example.net/9261 now!!!,spam
+293,SampleBank security alert for Divya,Your SampleBank access expires Tuesday. Confirm your login details immediately: http://samplebank-secure-login.example.test/4982,phishing
+294,laptop at 20% off today!,"Dear customer, buy our laptop at 20% discount. Limited stock. Order now at http://deals.example.com/6050 Unsubscribe anytime.",spam
+295,Notes from the library book,"Dear Arun, I have attached the notes from the library book. Let me know by Thursday if anything is missing. Regards, Priya",safe
+296,Question about the hostel fee receipt,"Hello Rahul, can we discuss the hostel fee receipt after class on Monday? I will be free after 7. Arun",safe
+297,Question about the lab record,"Hello Vijay, can we discuss the lab record after class on Wednesday? I will be free after 8. Karthik",safe
+298,Question about the sports day,"Hello Karthik, can we discuss the sports day after class on Wednesday? I will be free after 3. Vijay",safe
+299,Reminder: workshop on Tuesday,"Hi Anitha, this is a reminder about the workshop on Tuesday at 6 AM. Please bring your notes. Thanks, Divya",safe
+300,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 6 hours at http://192.0.2.145/verify or your account will be closed.",phishing
+301,Exclusive laptop deal just for you,Hurry Anitha! Cheapest laptop of the season. Extra 30% cashback until Monday. Reply YES to subscribe.,spam
+302,"Earn money from home, Rahul",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1731,spam
+303,Schedule update: project review,"Anitha, the project review has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+304,Payment failed on TestMail,"Arun, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.76/pay to avoid suspension.",phishing
+305,smartphone at 40% off today!,"Dear customer, buy our smartphone at 40% discount. Limited stock. Order now at http://deals.example.com/5965 Unsubscribe anytime.",spam
+306,Payment failed on TestMail,"Karthik, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.208/pay to avoid suspension.",phishing
+307,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-demopay.invalid/8493 or services will stop.,phishing
+308,Exclusive holiday package deal just for you,Hurry Anitha! Cheapest holiday package of the season. Extra 40% cashback until Monday. Reply YES to subscribe.,spam
+309,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-samplebank.invalid/5190 or services will stop.,phishing
+310,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.212/verify or your account will be closed.",phishing
+311,MockCloud security alert for Arun,Your MockCloud access expires Wednesday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/4788,phishing
+312,Question about the lab record,"Hello Divya, can we discuss the lab record after class on Thursday? I will be free after 7. Priya",safe
+313,Schedule update: team meeting,"Suresh, the team meeting has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+314,Question about the hostel fee receipt,"Hello Rahul, can we discuss the hostel fee receipt after class on Friday? I will be free after 6. Divya",safe
+315,TestMail security alert for Lakshmi,Your TestMail access expires Tuesday. Confirm your login details immediately: http://testmail-secure-login.example.test/7065,phishing
+316,Exclusive holiday package deal just for you,Hurry Lakshmi! Cheapest holiday package of the season. Extra 70% cashback until Monday. Reply YES to subscribe.,spam
+317,Question about the library book,"Hello Anitha, can we discuss the library book after class on Wednesday? I will be free after 9. Vijay",safe
+318,Exclusive holiday package deal just for you,Hurry Priya! Cheapest holiday package of the season. Extra 70% cashback until Thursday. Reply YES to subscribe.,spam
+319,"Congratulations Arun, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Tuesday. Visit http://win.example.net/5250 now!!!,spam
+320,Notes from the seminar,"Dear Divya, I have attached the notes from the seminar. Let me know by Monday if anything is missing. Regards, Suresh",safe
+321,Schedule update: internship report,"Suresh, the internship report has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+322,smartphone at 30% off today!,"Dear customer, buy our smartphone at 30% discount. Limited stock. Order now at http://deals.example.com/2354 Unsubscribe anytime.",spam
+323,Payment failed on DemoPay,"Suresh, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.240/pay to avoid suspension.",phishing
+324,Notes from the lab record,"Dear Vijay, I have attached the notes from the lab record. Let me know by Tuesday if anything is missing. Regards, Divya",safe
+325,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-mockcloud.invalid/9869 or services will stop.,phishing
+326,Question about the library book,"Hello Rahul, can we discuss the library book after class on Friday? I will be free after 4. Suresh",safe
+327,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-exampleshop.invalid/3425 or services will stop.,phishing
+328,online course at 30% off today!,"Dear customer, buy our online course at 30% discount. Limited stock. Order now at http://deals.example.com/6272 Unsubscribe anytime.",spam
+329,Payment failed on ExampleShop,"Meena, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.55/pay to avoid suspension.",phishing
+330,Notes from the hostel fee receipt,"Dear Rahul, I have attached the notes from the hostel fee receipt. Let me know by Tuesday if anything is missing. Regards, Anitha",safe
+331,Question about the library book,"Hello Meena, can we discuss the library book after class on Monday? I will be free after 10. Karthik",safe
+332,SampleBank security alert for Vijay,Your SampleBank access expires Tuesday. Confirm your login details immediately: http://samplebank-secure-login.example.test/6221,phishing
+333,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-demopay.invalid/4548 or services will stop.,phishing
+334,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-demopay.invalid/8020 or services will stop.,phishing
+335,Payment failed on SampleBank,"Vijay, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.119/pay to avoid suspension.",phishing
+336,Exclusive online course deal just for you,Hurry Suresh! Cheapest online course of the season. Extra 70% cashback until Friday. Reply YES to subscribe.,spam
+337,Schedule update: library book,"Suresh, the library book has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Vijay",safe
+338,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 11 hours at http://192.0.2.200/verify or your account will be closed.",phishing
+339,Schedule update: seminar,"Anitha, the seminar has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+340,Schedule update: hostel fee receipt,"Vijay, the hostel fee receipt has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Meena",safe
+341,Notes from the team meeting,"Dear Priya, I have attached the notes from the team meeting. Let me know by Tuesday if anything is missing. Regards, Karthik",safe
+342,Payment failed on ExampleShop,"Anitha, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.107/pay to avoid suspension.",phishing
+343,"Congratulations Arun, you won a online course",You are our lucky winner! Claim your FREE online course before Tuesday. Visit http://win.example.net/5093 now!!!,spam
+344,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-demopay.invalid/1852 or services will stop.,phishing
+345,Question about the library book,"Hello Suresh, can we discuss the library book after class on Tuesday? I will be free after 8. Anitha",safe
+346,Question about the internship report,"Hello Lakshmi, can we discuss the internship report after class on Thursday? I will be free after 11. Vijay",safe
+347,Exclusive holiday package deal just for you,Hurry Suresh! Cheapest holiday package of the season. Extra 50% cashback until Tuesday. Reply YES to subscribe.,spam
+348,Question about the seminar,"Hello Meena, can we discuss the seminar after class on Monday? I will be free after 5. Vijay",safe
+349,Notes from the library book,"Dear Lakshmi, I have attached the notes from the library book. Let me know by Monday if anything is missing. Regards, Rahul",safe
+350,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-samplebank.invalid/6860 or services will stop.,phishing
+351,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.160/verify or your account will be closed.",phishing
+352,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.113/verify or your account will be closed.",phishing
+353,Schedule update: workshop,"Arun, the workshop has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+354,Reminder: project review on Tuesday,"Hi Suresh, this is a reminder about the project review on Tuesday at 11 AM. Please bring your notes. Thanks, Divya",safe
+355,Exclusive fitness kit deal just for you,Hurry Rahul! Cheapest fitness kit of the season. Extra 40% cashback until Tuesday. Reply YES to subscribe.,spam
+356,Urgent: your SampleBank account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.225/verify or your account will be closed.",phishing
+357,Schedule update: hostel fee receipt,"Arun, the hostel fee receipt has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+358,gift voucher at 30% off today!,"Dear customer, buy our gift voucher at 30% discount. Limited stock. Order now at http://deals.example.com/1972 Unsubscribe anytime.",spam
+359,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 4 hours at http://192.0.2.206/verify or your account will be closed.",phishing
+360,Schedule update: hostel fee receipt,"Arun, the hostel fee receipt has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Karthik",safe
+361,"Earn money from home, Anitha",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8951,spam
+362,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.110/verify or your account will be closed.",phishing
+363,Reminder: lab record on Tuesday,"Hi Karthik, this is a reminder about the lab record on Tuesday at 2 AM. Please bring your notes. Thanks, Vijay",safe
+364,"Congratulations Suresh, you won a online course",You are our lucky winner! Claim your FREE online course before Monday. Visit http://win.example.net/9395 now!!!,spam
+365,TestMail security alert for Arun,Your TestMail access expires Thursday. Confirm your login details immediately: http://testmail-secure-login.example.test/5117,phishing
+366,Reminder: internship report on Friday,"Hi Vijay, this is a reminder about the internship report on Friday at 3 AM. Please bring your notes. Thanks, Rahul",safe
+367,TestMail security alert for Rahul,Your TestMail access expires Wednesday. Confirm your login details immediately: http://testmail-secure-login.example.test/2929,phishing
+368,Schedule update: project review,"Vijay, the project review has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+369,Schedule update: internship report,"Arun, the internship report has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Divya",safe
+370,Reminder: library book on Tuesday,"Hi Suresh, this is a reminder about the library book on Tuesday at 3 AM. Please bring your notes. Thanks, Lakshmi",safe
+371,Payment failed on DemoPay,"Meena, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.74/pay to avoid suspension.",phishing
+372,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-samplebank.invalid/3496 or services will stop.,phishing
+373,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-samplebank.invalid/9952 or services will stop.,phishing
+374,"Earn money from home, Suresh",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/9173,spam
+375,DemoPay security alert for Vijay,Your DemoPay access expires Wednesday. Confirm your login details immediately: http://demopay-secure-login.example.test/6163,phishing
+376,Urgent: your SampleBank account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.133/verify or your account will be closed.",phishing
+377,Notes from the seminar,"Dear Divya, I have attached the notes from the seminar. Let me know by Thursday if anything is missing. Regards, Meena",safe
+378,"Earn money from home, Anitha",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3679,spam
+379,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Monday at http://update-samplebank.invalid/7885 or services will stop.,phishing
+380,Notes from the hostel fee receipt,"Dear Divya, I have attached the notes from the hostel fee receipt. Let me know by Tuesday if anything is missing. Regards, Meena",safe
+381,Exclusive laptop deal just for you,Hurry Meena! Cheapest laptop of the season. Extra 20% cashback until Friday. Reply YES to subscribe.,spam
+382,Payment failed on TestMail,"Priya, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.232/pay to avoid suspension.",phishing
+383,"Congratulations Anitha, you won a laptop",You are our lucky winner! Claim your FREE laptop before Thursday. Visit http://win.example.net/1732 now!!!,spam
+384,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 2 hours at http://192.0.2.163/verify or your account will be closed.",phishing
+385,Payment failed on DemoPay,"Suresh, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.2/pay to avoid suspension.",phishing
+386,Reminder: project review on Wednesday,"Hi Lakshmi, this is a reminder about the project review on Wednesday at 2 AM. Please bring your notes. Thanks, Vijay",safe
+387,smartwatch at 20% off today!,"Dear customer, buy our smartwatch at 20% discount. Limited stock. Order now at http://deals.example.com/9561 Unsubscribe anytime.",spam
+388,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.215/verify or your account will be closed.",phishing
+389,smartphone at 50% off today!,"Dear customer, buy our smartphone at 50% discount. Limited stock. Order now at http://deals.example.com/5169 Unsubscribe anytime.",spam
+390,Schedule update: internship report,"Vijay, the internship report has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+391,"Earn money from home, Arun",Work only 3 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1202,spam
+392,Exclusive smartwatch deal just for you,Hurry Anitha! Cheapest smartwatch of the season. Extra 30% cashback until Thursday. Reply YES to subscribe.,spam
+393,"Congratulations Divya, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Monday. Visit http://win.example.net/2163 now!!!,spam
+394,Schedule update: team meeting,"Vijay, the team meeting has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+395,"Earn money from home, Vijay",Work only 9 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7244,spam
+396,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-mockcloud.invalid/3101 or services will stop.,phishing
+397,Payment failed on TestMail,"Lakshmi, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.246/pay to avoid suspension.",phishing
+398,Question about the workshop,"Hello Rahul, can we discuss the workshop after class on Tuesday? I will be free after 6. Divya",safe
+399,"Earn money from home, Priya",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/2102,spam
+400,"Congratulations Meena, you won a gift voucher",You are our lucky winner! Claim your FREE gift voucher before Tuesday. Visit http://win.example.net/5923 now!!!,spam
+401,laptop at 30% off today!,"Dear customer, buy our laptop at 30% discount. Limited stock. Order now at http://deals.example.com/6828 Unsubscribe anytime.",spam
+402,Notes from the project review,"Dear Suresh, I have attached the notes from the project review. Let me know by Friday if anything is missing. Regards, Rahul",safe
+403,Notes from the exam timetable,"Dear Divya, I have attached the notes from the exam timetable. Let me know by Monday if anything is missing. Regards, Arun",safe
+404,Payment failed on TestMail,"Vijay, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.138/pay to avoid suspension.",phishing
+405,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-exampleshop.invalid/5300 or services will stop.,phishing
+406,Question about the lab record,"Hello Karthik, can we discuss the lab record after class on Wednesday? I will be free after 10. Vijay",safe
+407,Payment failed on MockCloud,"Lakshmi, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.247/pay to avoid suspension.",phishing
+408,SampleBank security alert for Meena,Your SampleBank access expires Friday. Confirm your login details immediately: http://samplebank-secure-login.example.test/6818,phishing
+409,Payment failed on SampleBank,"Karthik, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.67/pay to avoid suspension.",phishing
+410,"Earn money from home, Lakshmi",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3610,spam
+411,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.103/verify or your account will be closed.",phishing
+412,MockCloud security alert for Meena,Your MockCloud access expires Friday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/5684,phishing
+413,Exclusive holiday package deal just for you,Hurry Anitha! Cheapest holiday package of the season. Extra 50% cashback until Wednesday. Reply YES to subscribe.,spam
+414,Question about the hostel fee receipt,"Hello Meena, can we discuss the hostel fee receipt after class on Thursday? I will be free after 2. Vijay",safe
+415,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 5 hours at http://192.0.2.168/verify or your account will be closed.",phishing
+416,smartphone at 20% off today!,"Dear customer, buy our smartphone at 20% discount. Limited stock. Order now at http://deals.example.com/8767 Unsubscribe anytime.",spam
+417,Payment failed on MockCloud,"Anitha, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.223/pay to avoid suspension.",phishing
+418,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-samplebank.invalid/6792 or services will stop.,phishing
+419,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-samplebank.invalid/7366 or services will stop.,phishing
+420,Payment failed on SampleBank,"Meena, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.173/pay to avoid suspension.",phishing
+421,Notes from the exam timetable,"Dear Rahul, I have attached the notes from the exam timetable. Let me know by Friday if anything is missing. Regards, Lakshmi",safe
+422,Question about the library book,"Hello Anitha, can we discuss the library book after class on Friday? I will be free after 10. Vijay",safe
+423,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 4 hours at http://192.0.2.116/verify or your account will be closed.",phishing
+424,Question about the lab record,"Hello Meena, can we discuss the lab record after class on Tuesday? I will be free after 6. Karthik",safe
+425,Reminder: library book on Wednesday,"Hi Karthik, this is a reminder about the library book on Wednesday at 3 AM. Please bring your notes. Thanks, Suresh",safe
+426,"Congratulations Vijay, you won a smartphone",You are our lucky winner! Claim your FREE smartphone before Wednesday. Visit http://win.example.net/4588 now!!!,spam
+427,Schedule update: internship report,"Arun, the internship report has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Karthik",safe
+428,Exclusive smartphone deal just for you,Hurry Priya! Cheapest smartphone of the season. Extra 40% cashback until Thursday. Reply YES to subscribe.,spam
+429,Payment failed on MockCloud,"Karthik, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.18/pay to avoid suspension.",phishing
+430,Reminder: seminar on Thursday,"Hi Anitha, this is a reminder about the seminar on Thursday at 6 AM. Please bring your notes. Thanks, Karthik",safe
+431,"Earn money from home, Vijay",Work only 3 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4909,spam
+432,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.107/verify or your account will be closed.",phishing
+433,"Earn money from home, Divya",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7129,spam
+434,Schedule update: project review,"Suresh, the project review has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Meena",safe
+435,Question about the hostel fee receipt,"Hello Karthik, can we discuss the hostel fee receipt after class on Friday? I will be free after 2. Anitha",safe
+436,Schedule update: internship report,"Priya, the internship report has moved to Wednesday. Details are on the college portal https://portal.example.edu/notices . Arun",safe
+437,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 11 hours at http://192.0.2.68/verify or your account will be closed.",phishing
+438,Payment failed on SampleBank,"Vijay, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.187/pay to avoid suspension.",phishing
+439,Urgent: your TestMail account is locked,"Dear user, unusual login detected. Verify your password within 6 hours at http://192.0.2.55/verify or your account will be closed.",phishing
+440,SampleBank security alert for Suresh,Your SampleBank access expires Friday. Confirm your login details immediately: http://samplebank-secure-login.example.test/3192,phishing
+441,Question about the exam timetable,"Hello Arun, can we discuss the exam timetable after class on Monday? I will be free after 6. Lakshmi",safe
+442,DemoPay security alert for Lakshmi,Your DemoPay access expires Thursday. Confirm your login details immediately: http://demopay-secure-login.example.test/6961,phishing
+443,SampleBank security alert for Vijay,Your SampleBank access expires Monday. Confirm your login details immediately: http://samplebank-secure-login.example.test/2650,phishing
+444,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 6 hours at http://192.0.2.182/verify or your account will be closed.",phishing
+445,Action required: KYC update for TestMail,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-testmail.invalid/4707 or services will stop.,phishing
+446,gift voucher at 50% off today!,"Dear customer, buy our gift voucher at 50% discount. Limited stock. Order now at http://deals.example.com/5842 Unsubscribe anytime.",spam
+447,"Earn money from home, Anitha",Work only 4 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7135,spam
+448,Payment failed on ExampleShop,"Meena, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.224/pay to avoid suspension.",phishing
+449,Reminder: hostel fee receipt on Tuesday,"Hi Lakshmi, this is a reminder about the hostel fee receipt on Tuesday at 6 AM. Please bring your notes. Thanks, Divya",safe
+450,Reminder: seminar on Tuesday,"Hi Arun, this is a reminder about the seminar on Tuesday at 4 AM. Please bring your notes. Thanks, Suresh",safe
+451,Schedule update: sports day,"Suresh, the sports day has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+452,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-mockcloud.invalid/6044 or services will stop.,phishing
+453,"Earn money from home, Suresh",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1530,spam
+454,Schedule update: library book,"Arun, the library book has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+455,fitness kit at 20% off today!,"Dear customer, buy our fitness kit at 20% discount. Limited stock. Order now at http://deals.example.com/6905 Unsubscribe anytime.",spam
+456,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Wednesday at http://update-demopay.invalid/9534 or services will stop.,phishing
+457,Payment failed on ExampleShop,"Rahul, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.48/pay to avoid suspension.",phishing
+458,ExampleShop security alert for Rahul,Your ExampleShop access expires Wednesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/1152,phishing
+459,online course at 30% off today!,"Dear customer, buy our online course at 30% discount. Limited stock. Order now at http://deals.example.com/6269 Unsubscribe anytime.",spam
+460,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-mockcloud.invalid/6633 or services will stop.,phishing
+461,Exclusive smartphone deal just for you,Hurry Anitha! Cheapest smartphone of the season. Extra 40% cashback until Friday. Reply YES to subscribe.,spam
+462,Payment failed on SampleBank,"Lakshmi, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.128/pay to avoid suspension.",phishing
+463,"Earn money from home, Priya",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/1256,spam
+464,"Earn money from home, Anitha",Work only 5 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7781,spam
+465,smartwatch at 30% off today!,"Dear customer, buy our smartwatch at 30% discount. Limited stock. Order now at http://deals.example.com/9537 Unsubscribe anytime.",spam
+466,"Earn money from home, Arun",Work only 4 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8291,spam
+467,Question about the sports day,"Hello Meena, can we discuss the sports day after class on Friday? I will be free after 3. Karthik",safe
+468,Urgent: your SampleBank account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.106/verify or your account will be closed.",phishing
+469,Exclusive gift voucher deal just for you,Hurry Meena! Cheapest gift voucher of the season. Extra 70% cashback until Wednesday. Reply YES to subscribe.,spam
+470,"Earn money from home, Anitha",Work only 8 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/2871,spam
+471,DemoPay security alert for Meena,Your DemoPay access expires Monday. Confirm your login details immediately: http://demopay-secure-login.example.test/9536,phishing
+472,Reminder: hostel fee receipt on Thursday,"Hi Rahul, this is a reminder about the hostel fee receipt on Thursday at 8 AM. Please bring your notes. Thanks, Meena",safe
+473,Question about the workshop,"Hello Vijay, can we discuss the workshop after class on Monday? I will be free after 7. Lakshmi",safe
+474,Payment failed on ExampleShop,"Priya, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.118/pay to avoid suspension.",phishing
+475,Exclusive laptop deal just for you,Hurry Arun! Cheapest laptop of the season. Extra 30% cashback until Thursday. Reply YES to subscribe.,spam
+476,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 7 hours at http://192.0.2.169/verify or your account will be closed.",phishing
+477,Schedule update: internship report,"Suresh, the internship report has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Priya",safe
+478,"Congratulations Karthik, you won a loan offer",You are our lucky winner! Claim your FREE loan offer before Wednesday. Visit http://win.example.net/3872 now!!!,spam
+479,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Tuesday at http://update-exampleshop.invalid/8496 or services will stop.,phishing
+480,Payment failed on MockCloud,"Priya, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.125/pay to avoid suspension.",phishing
+481,"Congratulations Priya, you won a online course",You are our lucky winner! Claim your FREE online course before Monday. Visit http://win.example.net/8039 now!!!,spam
+482,smartwatch at 70% off today!,"Dear customer, buy our smartwatch at 70% discount. Limited stock. Order now at http://deals.example.com/8940 Unsubscribe anytime.",spam
+483,"Earn money from home, Divya",Work only 10 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/5872,spam
+484,Exclusive online course deal just for you,Hurry Meena! Cheapest online course of the season. Extra 30% cashback until Tuesday. Reply YES to subscribe.,spam
+485,MockCloud security alert for Rahul,Your MockCloud access expires Thursday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/7476,phishing
+486,"Earn money from home, Anitha",Work only 10 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4043,spam
+487,"Earn money from home, Meena",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/9951,spam
+488,"Congratulations Priya, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Wednesday. Visit http://win.example.net/5341 now!!!,spam
+489,smartphone at 30% off today!,"Dear customer, buy our smartphone at 30% discount. Limited stock. Order now at http://deals.example.com/4371 Unsubscribe anytime.",spam
+490,Schedule update: hostel fee receipt,"Anitha, the hostel fee receipt has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Karthik",safe
+491,Notes from the workshop,"Dear Karthik, I have attached the notes from the workshop. Let me know by Monday if anything is missing. Regards, Arun",safe
+492,"Congratulations Meena, you won a gift voucher",You are our lucky winner! Claim your FREE gift voucher before Thursday. Visit http://win.example.net/2494 now!!!,spam
+493,Payment failed on MockCloud,"Anitha, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.192/pay to avoid suspension.",phishing
+494,loan offer at 70% off today!,"Dear customer, buy our loan offer at 70% discount. Limited stock. Order now at http://deals.example.com/3328 Unsubscribe anytime.",spam
+495,Schedule update: sports day,"Vijay, the sports day has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+496,loan offer at 20% off today!,"Dear customer, buy our loan offer at 20% discount. Limited stock. Order now at http://deals.example.com/2600 Unsubscribe anytime.",spam
+497,Exclusive smartphone deal just for you,Hurry Vijay! Cheapest smartphone of the season. Extra 40% cashback until Wednesday. Reply YES to subscribe.,spam
+498,"Congratulations Priya, you won a online course",You are our lucky winner! Claim your FREE online course before Friday. Visit http://win.example.net/1485 now!!!,spam
+499,Reminder: internship report on Monday,"Hi Meena, this is a reminder about the internship report on Monday at 8 AM. Please bring your notes. Thanks, Arun",safe
+500,Reminder: sports day on Friday,"Hi Suresh, this is a reminder about the sports day on Friday at 3 AM. Please bring your notes. Thanks, Meena",safe
+501,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 6 hours at http://192.0.2.129/verify or your account will be closed.",phishing
+502,Exclusive online course deal just for you,Hurry Suresh! Cheapest online course of the season. Extra 40% cashback until Tuesday. Reply YES to subscribe.,spam
+503,Question about the team meeting,"Hello Karthik, can we discuss the team meeting after class on Monday? I will be free after 6. Anitha",safe
+504,Reminder: exam timetable on Friday,"Hi Priya, this is a reminder about the exam timetable on Friday at 8 AM. Please bring your notes. Thanks, Arun",safe
+505,"Congratulations Rahul, you won a smartwatch",You are our lucky winner! Claim your FREE smartwatch before Tuesday. Visit http://win.example.net/3541 now!!!,spam
+506,Notes from the exam timetable,"Dear Meena, I have attached the notes from the exam timetable. Let me know by Tuesday if anything is missing. Regards, Divya",safe
+507,Payment failed on TestMail,"Vijay, we could not process your payment. Update your card information now at http://testmail.com@198.51.100.135/pay to avoid suspension.",phishing
+508,"Congratulations Meena, you won a holiday package",You are our lucky winner! Claim your FREE holiday package before Tuesday. Visit http://win.example.net/1440 now!!!,spam
+509,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Wednesday at http://update-mockcloud.invalid/8445 or services will stop.,phishing
+510,"Earn money from home, Divya",Work only 7 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/2996,spam
+511,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 10 hours at http://192.0.2.118/verify or your account will be closed.",phishing
+512,Notes from the hostel fee receipt,"Dear Arun, I have attached the notes from the hostel fee receipt. Let me know by Monday if anything is missing. Regards, Rahul",safe
+513,gift voucher at 20% off today!,"Dear customer, buy our gift voucher at 20% discount. Limited stock. Order now at http://deals.example.com/8478 Unsubscribe anytime.",spam
+514,"Congratulations Anitha, you won a online course",You are our lucky winner! Claim your FREE online course before Wednesday. Visit http://win.example.net/9226 now!!!,spam
+515,"Earn money from home, Vijay",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3577,spam
+516,"Earn money from home, Vijay",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/3174,spam
+517,Schedule update: sports day,"Priya, the sports day has moved to Tuesday. Details are on the college portal https://portal.example.edu/notices . Arun",safe
+518,Reminder: library book on Friday,"Hi Meena, this is a reminder about the library book on Friday at 9 AM. Please bring your notes. Thanks, Divya",safe
+519,laptop at 70% off today!,"Dear customer, buy our laptop at 70% discount. Limited stock. Order now at http://deals.example.com/2525 Unsubscribe anytime.",spam
+520,Payment failed on DemoPay,"Lakshmi, we could not process your payment. Update your card information now at http://demopay.com@198.51.100.159/pay to avoid suspension.",phishing
+521,Notes from the internship report,"Dear Rahul, I have attached the notes from the internship report. Let me know by Friday if anything is missing. Regards, Priya",safe
+522,Exclusive holiday package deal just for you,Hurry Rahul! Cheapest holiday package of the season. Extra 50% cashback until Thursday. Reply YES to subscribe.,spam
+523,Notes from the library book,"Dear Anitha, I have attached the notes from the library book. Let me know by Thursday if anything is missing. Regards, Lakshmi",safe
+524,Question about the hostel fee receipt,"Hello Suresh, can we discuss the hostel fee receipt after class on Friday? I will be free after 8. Lakshmi",safe
+525,Payment failed on MockCloud,"Priya, we could not process your payment. Update your card information now at http://mockcloud.com@198.51.100.3/pay to avoid suspension.",phishing
+526,Schedule update: library book,"Meena, the library book has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+527,ExampleShop security alert for Lakshmi,Your ExampleShop access expires Friday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/1317,phishing
+528,Notes from the library book,"Dear Divya, I have attached the notes from the library book. Let me know by Friday if anything is missing. Regards, Arun",safe
+529,Exclusive laptop deal just for you,Hurry Vijay! Cheapest laptop of the season. Extra 70% cashback until Thursday. Reply YES to subscribe.,spam
+530,"Congratulations Vijay, you won a loan offer",You are our lucky winner! Claim your FREE loan offer before Friday. Visit http://win.example.net/5740 now!!!,spam
+531,Notes from the library book,"Dear Divya, I have attached the notes from the library book. Let me know by Tuesday if anything is missing. Regards, Vijay",safe
+532,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.90/verify or your account will be closed.",phishing
+533,Notes from the project review,"Dear Suresh, I have attached the notes from the project review. Let me know by Wednesday if anything is missing. Regards, Arun",safe
+534,"Congratulations Anitha, you won a smartphone",You are our lucky winner! Claim your FREE smartphone before Tuesday. Visit http://win.example.net/1920 now!!!,spam
+535,Reminder: lab record on Wednesday,"Hi Suresh, this is a reminder about the lab record on Wednesday at 5 AM. Please bring your notes. Thanks, Anitha",safe
+536,Schedule update: hostel fee receipt,"Priya, the hostel fee receipt has moved to Thursday. Details are on the college portal https://portal.example.edu/notices . Karthik",safe
+537,Notes from the exam timetable,"Dear Priya, I have attached the notes from the exam timetable. Let me know by Monday if anything is missing. Regards, Meena",safe
+538,Question about the team meeting,"Hello Vijay, can we discuss the team meeting after class on Monday? I will be free after 6. Anitha",safe
+539,fitness kit at 70% off today!,"Dear customer, buy our fitness kit at 70% discount. Limited stock. Order now at http://deals.example.com/4728 Unsubscribe anytime.",spam
+540,laptop at 20% off today!,"Dear customer, buy our laptop at 20% discount. Limited stock. Order now at http://deals.example.com/5067 Unsubscribe anytime.",spam
+541,"Earn money from home, Arun",Work only 11 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/4082,spam
+542,Question about the internship report,"Hello Divya, can we discuss the internship report after class on Wednesday? I will be free after 9. Priya",safe
+543,Notes from the team meeting,"Dear Priya, I have attached the notes from the team meeting. Let me know by Tuesday if anything is missing. Regards, Arun",safe
+544,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.232/verify or your account will be closed.",phishing
+545,Action required: KYC update for SampleBank,Your KYC is pending. Submit your OTP and PIN before Wednesday at http://update-samplebank.invalid/2898 or services will stop.,phishing
+546,ExampleShop security alert for Anitha,Your ExampleShop access expires Tuesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/7694,phishing
+547,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-exampleshop.invalid/3135 or services will stop.,phishing
+548,"Earn money from home, Meena",Work only 2 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/8793,spam
+549,Exclusive smartphone deal just for you,Hurry Arun! Cheapest smartphone of the season. Extra 50% cashback until Monday. Reply YES to subscribe.,spam
+550,ExampleShop security alert for Anitha,Your ExampleShop access expires Monday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/4610,phishing
+551,Notes from the sports day,"Dear Lakshmi, I have attached the notes from the sports day. Let me know by Tuesday if anything is missing. Regards, Meena",safe
+552,Payment failed on ExampleShop,"Lakshmi, we could not process your payment. Update your card information now at http://exampleshop.com@198.51.100.127/pay to avoid suspension.",phishing
+553,DemoPay security alert for Divya,Your DemoPay access expires Wednesday. Confirm your login details immediately: http://demopay-secure-login.example.test/2285,phishing
+554,ExampleShop security alert for Suresh,Your ExampleShop access expires Wednesday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/6877,phishing
+555,Reminder: workshop on Wednesday,"Hi Lakshmi, this is a reminder about the workshop on Wednesday at 10 AM. Please bring your notes. Thanks, Anitha",safe
+556,Exclusive smartphone deal just for you,Hurry Arun! Cheapest smartphone of the season. Extra 70% cashback until Thursday. Reply YES to subscribe.,spam
+557,Schedule update: exam timetable,"Karthik, the exam timetable has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Divya",safe
+558,Exclusive holiday package deal just for you,Hurry Vijay! Cheapest holiday package of the season. Extra 20% cashback until Friday. Reply YES to subscribe.,spam
+559,Question about the project review,"Hello Karthik, can we discuss the project review after class on Friday? I will be free after 10. Vijay",safe
+560,Reminder: workshop on Thursday,"Hi Anitha, this is a reminder about the workshop on Thursday at 11 AM. Please bring your notes. Thanks, Meena",safe
+561,Notes from the sports day,"Dear Meena, I have attached the notes from the sports day. Let me know by Monday if anything is missing. Regards, Rahul",safe
+562,Exclusive laptop deal just for you,Hurry Anitha! Cheapest laptop of the season. Extra 30% cashback until Friday. Reply YES to subscribe.,spam
+563,Urgent: your DemoPay account is locked,"Dear user, unusual login detected. Verify your password within 8 hours at http://192.0.2.118/verify or your account will be closed.",phishing
+564,online course at 30% off today!,"Dear customer, buy our online course at 30% discount. Limited stock. Order now at http://deals.example.com/3340 Unsubscribe anytime.",spam
+565,Exclusive laptop deal just for you,Hurry Meena! Cheapest laptop of the season. Extra 30% cashback until Tuesday. Reply YES to subscribe.,spam
+566,ExampleShop security alert for Lakshmi,Your ExampleShop access expires Thursday. Confirm your login details immediately: http://exampleshop-secure-login.example.test/9148,phishing
+567,Reminder: internship report on Thursday,"Hi Lakshmi, this is a reminder about the internship report on Thursday at 8 AM. Please bring your notes. Thanks, Divya",safe
+568,Payment failed on SampleBank,"Suresh, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.222/pay to avoid suspension.",phishing
+569,Reminder: lab record on Tuesday,"Hi Priya, this is a reminder about the lab record on Tuesday at 8 AM. Please bring your notes. Thanks, Rahul",safe
+570,Question about the project review,"Hello Karthik, can we discuss the project review after class on Thursday? I will be free after 7. Suresh",safe
+571,Notes from the hostel fee receipt,"Dear Priya, I have attached the notes from the hostel fee receipt. Let me know by Thursday if anything is missing. Regards, Suresh",safe
+572,Exclusive fitness kit deal just for you,Hurry Meena! Cheapest fitness kit of the season. Extra 20% cashback until Wednesday. Reply YES to subscribe.,spam
+573,Question about the lab record,"Hello Vijay, can we discuss the lab record after class on Friday? I will be free after 10. Meena",safe
+574,Reminder: project review on Monday,"Hi Karthik, this is a reminder about the project review on Monday at 11 AM. Please bring your notes. Thanks, Suresh",safe
+575,"Congratulations Divya, you won a online course",You are our lucky winner! Claim your FREE online course before Thursday. Visit http://win.example.net/1500 now!!!,spam
+576,Action required: KYC update for ExampleShop,Your KYC is pending. Submit your OTP and PIN before Thursday at http://update-exampleshop.invalid/1567 or services will stop.,phishing
+577,Exclusive online course deal just for you,Hurry Arun! Cheapest online course of the season. Extra 30% cashback until Monday. Reply YES to subscribe.,spam
+578,Schedule update: hostel fee receipt,"Karthik, the hostel fee receipt has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Lakshmi",safe
+579,Action required: KYC update for DemoPay,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-demopay.invalid/3654 or services will stop.,phishing
+580,"Congratulations Karthik, you won a fitness kit",You are our lucky winner! Claim your FREE fitness kit before Wednesday. Visit http://win.example.net/7943 now!!!,spam
+581,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 4 hours at http://192.0.2.164/verify or your account will be closed.",phishing
+582,Schedule update: hostel fee receipt,"Lakshmi, the hostel fee receipt has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+583,Exclusive holiday package deal just for you,Hurry Arun! Cheapest holiday package of the season. Extra 20% cashback until Friday. Reply YES to subscribe.,spam
+584,Urgent: your MockCloud account is locked,"Dear user, unusual login detected. Verify your password within 3 hours at http://192.0.2.102/verify or your account will be closed.",phishing
+585,Reminder: exam timetable on Monday,"Hi Rahul, this is a reminder about the exam timetable on Monday at 8 AM. Please bring your notes. Thanks, Vijay",safe
+586,Notes from the hostel fee receipt,"Dear Arun, I have attached the notes from the hostel fee receipt. Let me know by Thursday if anything is missing. Regards, Vijay",safe
+587,Question about the exam timetable,"Hello Karthik, can we discuss the exam timetable after class on Tuesday? I will be free after 11. Arun",safe
+588,Schedule update: hostel fee receipt,"Karthik, the hostel fee receipt has moved to Friday. Details are on the college portal https://portal.example.edu/notices . Suresh",safe
+589,SampleBank security alert for Divya,Your SampleBank access expires Thursday. Confirm your login details immediately: http://samplebank-secure-login.example.test/1807,phishing
+590,loan offer at 40% off today!,"Dear customer, buy our loan offer at 40% discount. Limited stock. Order now at http://deals.example.com/9005 Unsubscribe anytime.",spam
+591,Reminder: lab record on Wednesday,"Hi Arun, this is a reminder about the lab record on Wednesday at 6 AM. Please bring your notes. Thanks, Anitha",safe
+592,MockCloud security alert for Arun,Your MockCloud access expires Friday. Confirm your login details immediately: http://mockcloud-secure-login.example.test/5107,phishing
+593,"Earn money from home, Arun",Work only 10 hours and earn big every week. No experience needed. Join today: http://jobs.example.org/7329,spam
+594,Urgent: your ExampleShop account is locked,"Dear user, unusual login detected. Verify your password within 5 hours at http://192.0.2.47/verify or your account will be closed.",phishing
+595,Schedule update: library book,"Meena, the library book has moved to Monday. Details are on the college portal https://portal.example.edu/notices . Rahul",safe
+596,Notes from the workshop,"Dear Priya, I have attached the notes from the workshop. Let me know by Monday if anything is missing. Regards, Arun",safe
+597,SampleBank security alert for Anitha,Your SampleBank access expires Tuesday. Confirm your login details immediately: http://samplebank-secure-login.example.test/5832,phishing
+598,Exclusive smartphone deal just for you,Hurry Lakshmi! Cheapest smartphone of the season. Extra 20% cashback until Friday. Reply YES to subscribe.,spam
+599,Action required: KYC update for MockCloud,Your KYC is pending. Submit your OTP and PIN before Friday at http://update-mockcloud.invalid/1472 or services will stop.,phishing
+600,Payment failed on SampleBank,"Lakshmi, we could not process your payment. Update your card information now at http://samplebank.com@198.51.100.77/pay to avoid suspension.",phishing
